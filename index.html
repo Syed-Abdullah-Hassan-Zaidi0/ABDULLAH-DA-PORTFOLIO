@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/premium.css">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
 
     <!-- =====BOX ICONS===== -->
     <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
@@ -17,6 +27,7 @@
 </head>
 
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <!--===== HEADER =====-->
     <header class="l-header">
         <nav class="nav bd-grid">
@@ -28,12 +39,17 @@
                 <ul class="nav__list">
                     <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
                     <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                    <li class="nav__item"><a href="#analytics" class="nav__link">Analytics</a></li>
                     <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
                     <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
                     <li class="nav__item"><a href="#experience" class="nav__link">Experience</a></li>
                     <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
                 </ul>
             </div>
+
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                <i class='bx bx-moon'></i><i class='bx bx-sun'></i>
+            </button>
 
             <div class="nav__toggle" id="nav-toggle">
                 <i class='bx bx-menu'></i>
@@ -80,6 +96,14 @@
                         <image class="home__blob-img" x="50" y="60" href="assets/img/b.png" />
                     </g>
                 </svg>
+            </div>
+        <div class="hero-chip hero-chip--a" aria-hidden="true">
+                <span class="hero-chip__icon" style="background: linear-gradient(135deg, #10b981, #06b6d4)"><i class='bx bx-trending-up'></i></span>
+                <div><strong>~20% recall lift</strong><small>Churn prediction model</small></div>
+            </div>
+            <div class="hero-chip hero-chip--b" aria-hidden="true">
+                <span class="hero-chip__icon" style="background: linear-gradient(135deg, #2563eb, #8b5cf6)"><i class='bx bx-bar-chart-alt-2'></i></span>
+                <div><strong>50K+ records</strong><small>Analyzed & visualized</small></div>
             </div>
         </section>
 
@@ -148,6 +172,144 @@
             </div>
         </section>
 
+
+        <!--===== LIVE ANALYTICS =====-->
+        <section class="analytics section" id="analytics">
+            <h2 class="section-title">Live Analytics</h2>
+            <p class="analytics__intro">A live, animated look at the kind of work I do: data flowing through a pipeline,
+                models scoring customers and dashboards updating in real time.</p>
+
+            <div class="dash" id="dash">
+                <div class="dash__top">
+                    <div class="dash__title">
+                        <span class="dash__logo"><i class='bx bx-line-chart'></i></span>
+                        <div>
+                            <h3>Customer Intelligence Dashboard</h3>
+                            <p>Churn · Upsell · Revenue · Segmentation</p>
+                        </div>
+                    </div>
+                    <div class="dash__meta">
+                        <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+                        <span>Updated <span class="dash__clock" id="dash-clock">--:--:--</span></span>
+                    </div>
+                </div>
+
+                <div class="kpis">
+                    <div class="card kpi" style="--kpi: var(--p-accent)">
+                        <div class="kpi__label"><i class='bx bx-data'></i>Records analyzed</div>
+                        <div class="kpi__value"><span data-count="50000" data-suffix="+">0</span></div>
+                        <div class="kpi__delta">▲ across 7+ projects</div>
+                        <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 28 L20 24 L36 26 L52 18 L68 20 L84 12 L100 10 L118 4"/></svg>
+                    </div>
+                    <div class="card kpi" style="--kpi: var(--p-good)">
+                        <div class="kpi__label"><i class='bx bx-target-lock'></i>Churn recall lift</div>
+                        <div class="kpi__value"><span data-count="20" data-prefix="~" data-suffix="%">0</span></div>
+                        <div class="kpi__delta">▲ class balancing + threshold tuning</div>
+                        <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 26 L18 27 L34 22 L50 23 L66 16 L82 14 L98 8 L118 6"/></svg>
+                    </div>
+                    <div class="card kpi" style="--kpi: var(--p-accent-3)">
+                        <div class="kpi__label"><i class='bx bx-user-check'></i>Customers scored</div>
+                        <div class="kpi__value"><span data-count="6000" data-suffix="+">0</span></div>
+                        <div class="kpi__delta">▲ upsell priority model</div>
+                        <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 22 L18 24 L34 18 L50 20 L66 12 L82 15 L98 9 L118 7"/></svg>
+                    </div>
+                    <div class="card kpi" style="--kpi: var(--p-accent-2)">
+                        <div class="kpi__label"><i class='bx bx-tachometer'></i>KPIs tracked</div>
+                        <div class="kpi__value"><span data-count="10" data-suffix="+">0</span></div>
+                        <div class="kpi__delta">▲ Power BI management reporting</div>
+                        <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 24 L18 20 L34 22 L50 15 L66 17 L82 10 L98 12 L118 5"/></svg>
+                    </div>
+                </div>
+
+                <div class="dash__grid">
+                    <div class="card">
+                        <div class="card__head">
+                            <h4 class="card__title">Monthly Recurring Revenue</h4>
+                            <div class="legend"><span style="--c: var(--p-accent)">Actual</span><span style="--c: var(--p-accent-2)">Forecast</span></div>
+                        </div>
+                        <svg class="linechart" id="linechart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Live revenue line chart">
+                            <defs>
+                                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="var(--p-accent)" stop-opacity=".28"/>
+                                    <stop offset="1" stop-color="var(--p-accent)" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <g class="grid"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="95" x2="600" y2="95"/><line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="205" x2="600" y2="205"/></g>
+                            <path class="area" id="lc-area" d=""/>
+                            <path class="line line--b" id="lc-forecast" d=""/>
+                            <path class="line" id="lc-line" d=""/>
+                            <circle class="pulse-ring" id="lc-ring" r="4" cx="0" cy="0"/>
+                            <circle class="pulse" id="lc-dot" r="4.5" cx="0" cy="0"/>
+                        </svg>
+                    </div>
+                    <div class="card">
+                        <div class="card__head">
+                            <h4 class="card__title">Upsell Priority by Segment</h4>
+                            <span class="card__sub">customers</span>
+                        </div>
+                        <div class="bars" id="bars">
+                            <div class="bars__col"><div class="bars__bar" data-base="62"></div><span class="bars__label">Basic</span></div>
+                            <div class="bars__col"><div class="bars__bar" data-base="78"></div><span class="bars__label">Std</span></div>
+                            <div class="bars__col"><div class="bars__bar" data-base="54"></div><span class="bars__label">Plus</span></div>
+                            <div class="bars__col"><div class="bars__bar" data-base="88"></div><span class="bars__label">Pro</span></div>
+                            <div class="bars__col"><div class="bars__bar" data-base="70"></div><span class="bars__label">Team</span></div>
+                            <div class="bars__col"><div class="bars__bar" data-base="45"></div><span class="bars__label">Ent</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash__grid dash__grid--bottom">
+                    <div class="card">
+                        <div class="card__head"><h4 class="card__title">Churn Risk Mix</h4><span class="card__sub">K-Means segments</span></div>
+                        <div class="donut">
+                            <div class="donut__center">
+                                <svg viewBox="0 0 120 120" id="donut">
+                                    <circle class="track" cx="60" cy="60" r="48"/>
+                                    <circle cx="60" cy="60" r="48" style="stroke: var(--p-good)"/>
+                                    <circle cx="60" cy="60" r="48" style="stroke: var(--p-warn)"/>
+                                    <circle cx="60" cy="60" r="48" style="stroke: #ef4444"/>
+                                </svg>
+                                <b id="donut-total"><span>7,043<small>customers</small></span></b>
+                            </div>
+                            <ul class="donut__legend" id="donut-legend">
+                                <li style="--c: var(--p-good)"><i></i>Low risk<em>0%</em></li>
+                                <li style="--c: var(--p-warn)"><i></i>Medium<em>0%</em></li>
+                                <li style="--c: #ef4444"><i></i>High risk<em>0%</em></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__head"><h4 class="card__title">Model Performance</h4><span class="card__sub">demo values</span></div>
+                        <div class="meter" style="--c1: var(--p-accent); --c2: var(--p-accent-2)">
+                            <div class="meter__row"><span>Recall (churners)</span><b data-meter="0.82">0%</b></div>
+                            <div class="meter__track"><div class="meter__fill"></div></div>
+                        </div>
+                        <div class="meter" style="--c1: var(--p-accent-3); --c2: var(--p-accent)">
+                            <div class="meter__row"><span>ROC-AUC</span><b data-meter="0.86">0%</b></div>
+                            <div class="meter__track"><div class="meter__fill"></div></div>
+                        </div>
+                        <div class="meter" style="--c1: var(--p-good); --c2: var(--p-accent-2)">
+                            <div class="meter__row"><span>Data quality score</span><b data-meter="0.97">0%</b></div>
+                            <div class="meter__track"><div class="meter__fill"></div></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__head"><h4 class="card__title">Event Stream</h4><span class="card__sub">pipeline activity</span></div>
+                        <ul class="feed" id="feed"></ul>
+                    </div>
+                </div>
+
+                <div class="card pipeline" id="pipeline">
+                    <div class="pipeline__step"><i class='bx bx-file'></i>Raw data</div><span class="pipeline__link"></span>
+                    <div class="pipeline__step"><i class='bx bx-filter-alt'></i>ETL · SQL</div><span class="pipeline__link"></span>
+                    <div class="pipeline__step"><i class='bx bx-brain'></i>Model · Python</div><span class="pipeline__link"></span>
+                    <div class="pipeline__step"><i class='bx bx-bar-chart-alt-2'></i>Power BI</div><span class="pipeline__link"></span>
+                    <div class="pipeline__step"><i class='bx bx-bot'></i>AI insights · LLM</div>
+                </div>
+
+                <p class="dash__note">Live demo with simulated values. Real results are documented in each project below.</p>
+            </div>
+        </section>
 
         <section class="skills section" id="skills">
             <h2 class="section-title">Skills</h2>
@@ -595,6 +757,7 @@
 
     <!--===== MAIN JS =====-->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/premium.js"></script>
     <script src="assets/js/adidas-pdf.js"></script>
     <script src="assets/js/us-aqi-pdf.js"></script>
     <script src="assets/js/telecom-pdf.js"></script>
