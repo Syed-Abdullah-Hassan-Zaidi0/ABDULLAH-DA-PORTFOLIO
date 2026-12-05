@@ -647,112 +647,155 @@
         <!-- Experience Section -->
         <section class="experience section" id="experience">
             <h2 class="section-title">Experience</h2>
+            <p class="xp__intro">Data, research and business experience, from analytics internships to running my own brand.</p>
 
-            <div class="experience__container">
-
-                <!-- Founder & Freelance Entrepreneur -->
-                <div class="experience__job">
-                    <div class="job-header">
-                        <h3>Founder & Freelance Entrepreneur</h3>
-                        <span class="company">Self-Employed</span>
-                        <span class="date">Jan 2024 – Present</span>
-                    </div>
-
-                    <ul class="job__list">
-                        <li>
-                            <i class="fas fa-home"></i>
-                            Started freelance work as an Airbnb Co-Host, managing property listings,
-                            guest communication, bookings, and issue resolution.
-                        </li>
-
-                        <li>
-                            <i class="fas fa-store"></i>
-                            Launched an e-commerce brand <strong>“Sakoon-e-Shama”</strong>,
-                            selling candles and room mists through online channels.
-                        </li>
-
-                        <li>
-                            <i class="fas fa-cogs"></i>
-                            Managed end-to-end business operations, including customer interaction,
-                            order fulfillment, and service quality assurance.
-                        </li>
-
-                        <li>
-                            <i class="fas fa-handshake"></i>
-                            Coordinated with partners and clients to ensure timely delivery and
-                            a positive customer experience.
-                        </li>
-
-                        <li>
-                            <i class="fas fa-brain"></i>
-                            Developed strong communication, adaptability, problem-solving,
-                            and time-management skills through hands-on entrepreneurship.
-                        </li>
-                    </ul>
-                </div>
-                <!-- Silverlight Research Expert Network -->
-<div class="experience__job">
-    <div class="job-header">
-        <h3>Research Analyst</h3>
-        <span class="company">Silverlight Research Expert Network</span>
-        <span class="date">Jan 2025 – Apr 2025</span>
-    </div>
-
-    <ul class="job__list">
-        <li>
-            <i class="fas fa-search"></i>
-            Identified and connected with industry experts and professionals
-            with specialized technical expertise for client projects.
-        </li>
-
-        <li>
-            <i class="fas fa-users"></i>
-            Conducted profile sourcing, screening, and vetting to ensure
-            high-quality expert selection aligned with project requirements.
-        </li>
-
-        <li>
-            <i class="fab fa-linkedin"></i>
-            Utilized tools and platforms including LinkedIn Leads, Apollo.io,
-            ZoomInfo, Hunter.io, and other research databases for lead generation
-            and expert outreach.
-        </li>
-
-        <li>
-            <i class="fas fa-comments"></i>
-            Initiated professional outreach and engagement with potential experts,
-            facilitating communication and project coordination.
-        </li>
-
-        <li>
-            <i class="fas fa-chart-line"></i>
-            Strengthened research, communication, analytical thinking,
-            and stakeholder management skills in a fast-paced remote environment.
-        </li>
-    </ul>
-</div>
-
-
-                <!-- Associate Data Analyst Intern -->
-                <div class="experience__job">
-                    <div class="job-header">
-                        <h3>Associate Data Analyst Intern</h3>
-                        <span class="company">Neodocto Inc</span>
-                        <span class="date">Jun 2023 - Sept 2023</span>
-                    </div>
-                    <ul class="job__list">
-                        <li><i class="fas fa-database"></i> Utilized SQL to query, extract, and transform large
-                            datasets.</li>
-                        <li><i class="fas fa-chart-bar"></i> Developed interactive Power BI dashboards for
-                            visualization.</li>
-                        <li><i class="fas fa-file-excel"></i> Applied Excel for data manipulation and statistical
-                            analysis.</li>
-                        <li><i class="fas fa-code"></i> Automated data cleaning and analysis using Python.</li>
-                    </ul>
+            <div class="xp">
+                <div class="xp__tabs" role="tablist" aria-label="Experience categories">
+                    <span class="xp__tab-indicator" aria-hidden="true"></span>
+                    <button class="xp__tab is-active" role="tab" id="xp-tab-data" aria-controls="xp-panel-data" aria-selected="true" type="button">
+                        <i class='bx bx-line-chart'></i><span>Data &amp; Research</span>
+                    </button>
+                    <button class="xp__tab" role="tab" id="xp-tab-biz" aria-controls="xp-panel-biz" aria-selected="false" tabindex="-1" type="button">
+                        <i class='bx bx-store-alt'></i><span>Entrepreneurship</span>
+                    </button>
+                    <button class="xp__tab" role="tab" id="xp-tab-certs" aria-controls="xp-panel-certs" aria-selected="false" tabindex="-1" type="button">
+                        <i class='bx bx-award'></i><span>Certifications</span>
+                    </button>
                 </div>
 
+                <!-- ===== DATA & RESEARCH ===== -->
+                <div class="xp__panel is-active" role="tabpanel" id="xp-panel-data" aria-labelledby="xp-tab-data">
+                    <ol class="timeline">
+                        <li class="tl-item">
+                            <span class="tl-dot" style="--c: var(--p-accent-3)"><i class="fas fa-search"></i></span>
+                            <article class="tl-card">
+                                <header class="tl-head">
+                                    <div>
+                                        <h3 class="tl-role">Research Analyst</h3>
+                                        <p class="tl-org">Silverlight Research Expert Network</p>
+                                    </div>
+                                    <div class="tl-meta">
+                                        <span class="tl-chip"><i class='bx bx-calendar'></i>Jan 2025 – Apr 2025</span>
+                                        <span class="tl-chip"><i class='bx bx-map'></i>Remote (London, UK)</span>
+                                    </div>
+                                </header>
+                                <ul class="tl-points">
+                                    <li><i class="fas fa-industry"></i>Researched industries and sourced subject-matter experts for paid client projects.</li>
+                                    <li><i class="fas fa-user-check"></i>Used LinkedIn, Apollo.io, ZoomInfo and Hunter.io to find, vet and contact professionals against project requirements.</li>
+                                </ul>
+                                <div class="tl-tags"><span>Market research</span><span>Expert sourcing</span><span>LinkedIn</span><span>Apollo.io</span><span>ZoomInfo</span><span>Hunter.io</span></div>
+                            </article>
+                        </li>
+
+                        <li class="tl-item">
+                            <span class="tl-dot" style="--c: var(--p-accent)"><i class="fas fa-chart-pie"></i></span>
+                            <article class="tl-card">
+                                <header class="tl-head">
+                                    <div>
+                                        <h3 class="tl-role">Data Analyst Intern</h3>
+                                        <p class="tl-org">NeoDocto Inc.</p>
+                                    </div>
+                                    <div class="tl-meta">
+                                        <span class="tl-chip"><i class='bx bx-calendar'></i>Jun 2023 – Sep 2023</span>
+                                        <span class="tl-chip"><i class='bx bx-globe'></i>Remote</span>
+                                    </div>
+                                </header>
+                                <div class="tl-kpis">
+                                    <div class="tl-kpi"><strong><span data-count="50000" data-suffix="+">0</span></strong><span>records cleaned &amp; analyzed</span></div>
+                                    <div class="tl-kpi"><strong><span data-count="10" data-suffix="+">0</span></strong><span>KPIs tracked in Power BI</span></div>
+                                    <div class="tl-kpi"><strong>Weekly</strong><span>stakeholder reporting</span></div>
+                                </div>
+                                <ul class="tl-points">
+                                    <li><i class="fas fa-database"></i>Cleaned, transformed and analyzed 50,000+ records with SQL (MySQL, SQL Server) and Excel for business reporting.</li>
+                                    <li><i class="fas fa-chart-bar"></i>Built and maintained Power BI dashboards tracking 10+ KPIs across sales, operations and customer service.</li>
+                                    <li><i class="fas fa-robot"></i>Automated data-quality checks and recurring reports with Python (Pandas), reducing manual reporting work.</li>
+                                    <li><i class="fas fa-chalkboard-teacher"></i>Presented weekly and monthly findings to non-technical stakeholders as clear recommendations.</li>
+                                </ul>
+                                <div class="tl-tags"><span>SQL</span><span>MySQL</span><span>SQL Server</span><span>Power BI</span><span>Excel</span><span>Python</span><span>Pandas</span></div>
+                            </article>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- ===== ENTREPRENEURSHIP ===== -->
+                <div class="xp__panel" role="tabpanel" id="xp-panel-biz" aria-labelledby="xp-tab-biz" hidden>
+                    <ol class="timeline">
+                        <li class="tl-item">
+                            <span class="tl-dot is-current" style="--c: #ff5a5f"><i class="fab fa-airbnb"></i></span>
+                            <article class="tl-card">
+                                <header class="tl-head">
+                                    <div>
+                                        <h3 class="tl-role">Co-Host <span class="tl-now">Current</span></h3>
+                                        <p class="tl-org">Airbnb</p>
+                                    </div>
+                                    <div class="tl-meta">
+                                        <span class="tl-chip"><i class='bx bx-calendar'></i>May 2025 – Present</span>
+                                        <span class="tl-chip"><i class='bx bx-map'></i>Islamabad, Pakistan</span>
+                                    </div>
+                                </header>
+                                <ul class="tl-points">
+                                    <li><i class="fas fa-home"></i>Manage short-term rental listings, pricing, guest communication, check-ins and reviews.</li>
+                                </ul>
+                                <div class="tl-tags"><span>Pricing</span><span>Guest experience</span><span>Operations</span><span>Reviews</span></div>
+                            </article>
+                        </li>
+
+                        <li class="tl-item">
+                            <span class="tl-dot is-current" style="--c: var(--p-warn)"><i class="fas fa-fire-alt"></i></span>
+                            <article class="tl-card">
+                                <header class="tl-head">
+                                    <div>
+                                        <h3 class="tl-role">Co-Founder <span class="tl-now">Current</span></h3>
+                                        <p class="tl-org">Sakoon e Shama · E-commerce</p>
+                                    </div>
+                                    <div class="tl-meta">
+                                        <span class="tl-chip"><i class='bx bx-calendar'></i>Oct 2024 – Present</span>
+                                        <span class="tl-chip"><i class='bx bx-map'></i>Islamabad, Pakistan</span>
+                                    </div>
+                                </header>
+                                <ul class="tl-points">
+                                    <li><i class="fas fa-chart-line"></i>Co-founded an online home-fragrance brand selling across Pakistan and to the UK; used sales data from online orders and pop-up events to shift focus to the best-selling room mists and candle bouquets.</li>
+                                    <li><i class="fas fa-tags"></i>Manage pricing, social media marketing, order fulfilment and customer service.</li>
+                                </ul>
+                                <div class="tl-tags"><span>Sales analysis</span><span>Pricing</span><span>Social media marketing</span><span>Fulfilment</span><span>Pakistan &amp; UK</span></div>
+                            </article>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- ===== CERTIFICATIONS =====
+                     To add a certificate: copy one <article class="cert"> block below,
+                     change the title, issuer and date, set the status pill to
+                     "cert__status--done" with the text "Earned", and put your credential
+                     link in the href of the "View credential" button. -->
+                <div class="xp__panel" role="tabpanel" id="xp-panel-certs" aria-labelledby="xp-tab-certs" hidden>
+                    <div class="certs">
+                        <article class="cert" style="--c: #f2c811">
+                            <span class="cert__icon"><i class='bx bx-bar-chart-alt-2'></i></span>
+                            <span class="cert__status cert__status--progress">In progress</span>
+                            <h3 class="cert__title">Microsoft Certified: Power BI Data Analyst Associate (PL-300)</h3>
+                            <p class="cert__issuer">Microsoft</p>
+                            <p class="cert__date"><i class='bx bx-time-five'></i>Completion date: to be added</p>
+                            <a class="cert__link is-disabled" href="#" aria-disabled="true">View credential <i class='bx bx-right-arrow-alt'></i></a>
+                        </article>
+
+                        <article class="cert" style="--c: #4285f4">
+                            <span class="cert__icon"><i class='bx bxl-google'></i></span>
+                            <span class="cert__status cert__status--progress">In progress</span>
+                            <h3 class="cert__title">Google Advanced Data Analytics Professional Certificate</h3>
+                            <p class="cert__issuer">Google · Coursera</p>
+                            <p class="cert__date"><i class='bx bx-time-five'></i>Completion date: to be added</p>
+                            <a class="cert__link is-disabled" href="#" aria-disabled="true">View credential <i class='bx bx-right-arrow-alt'></i></a>
+                        </article>
+
+                        <article class="cert cert--placeholder">
+                            <span class="cert__icon"><i class='bx bx-plus'></i></span>
+                            <h3 class="cert__title">More certifications coming soon</h3>
+                            <p class="cert__issuer">New credentials will appear here as I earn them.</p>
+                        </article>
+                    </div>
+                </div>
             </div>
-
         </section>
 
 
