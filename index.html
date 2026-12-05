@@ -113,43 +113,95 @@
 
             <div class="about__container bd-grid about__container--professional">
                 <div class="about__content">
-                    <!-- CV-aligned professional summary -->
-                    <p class="about__eyebrow">Associate - Data Analytics &amp; Business Intelligence</p>
+                    <div class="about__topline">
+                        <p class="about__eyebrow">Data Analyst · BI · Aspiring AI Engineer</p>
+                        <span class="live-pill about__status"><span class="live-dot"></span>Open to work</span>
+                    </div>
                     <h2 class="about__subtitle">Syed Abdullah Hassan Zaidi</h2>
-                    <p class="about__text">I am a BSIT graduate with hands-on experience in data analytics, business
-                        intelligence, telecom analytics, SQL, Python, Excel, and Power BI. My work is centered on
-                        transforming raw data into business-ready insights that support churn reduction, revenue
-                        optimization, reporting, and smarter decision-making.</p>
-                    <p class="about__text">Through academic projects, portfolio work, and my internship experience, I
-                        have analyzed large datasets, built dashboards for stakeholders, automated reporting tasks, and
-                        delivered practical insights for business use. I also bring strong communication, adaptability,
-                        and client-handling skills developed through freelance and entrepreneurial experience.</p>
+                    <p class="about__lead">I turn raw data into decisions that move revenue.</p>
+                    <p class="about__text">In my telecom work I improved churn-model recall by <strong>~20%</strong>
+                        across <strong>7,000+ customers</strong>, scored <strong>6,000+ customers</strong> for upsell
+                        priority and delivered Power BI reporting with <strong>10+ KPIs</strong> for management. I work
+                        end to end, from SQL and Python pipelines to stakeholder-ready dashboards, and I'm now building
+                        LLM-powered analytics tools on top of that foundation.</p>
+
+                    <div class="results" id="about-results">
+                        <div class="results__head">
+                            <span class="results__title"><i class='bx bx-pulse'></i>Live results</span>
+                            <span class="results__sub">from my projects</span>
+                        </div>
+                        <div class="results__grid">
+                            <a class="result" href="#projects" style="--c: var(--p-good)">
+                                <span class="result__icon"><i class='bx bx-target-lock'></i></span>
+                                <span class="result__value"><span data-count="20" data-prefix="~" data-suffix="%">0</span></span>
+                                <span class="result__label">Churn recall lift</span>
+                                <span class="result__meta">Telecom churn model · 7,000+ customers</span>
+                                <span class="result__bar"><i style="--w: 82%"></i></span>
+                            </a>
+                            <a class="result" href="#projects" style="--c: var(--p-accent-3)">
+                                <span class="result__icon"><i class='bx bx-user-check'></i></span>
+                                <span class="result__value"><span data-count="6000" data-suffix="+">0</span></span>
+                                <span class="result__label">Customers scored</span>
+                                <span class="result__meta">Upsell priority · High / Medium / Low</span>
+                                <span class="result__bar"><i style="--w: 74%"></i></span>
+                            </a>
+                            <a class="result" href="#projects" style="--c: var(--p-accent-2)">
+                                <span class="result__icon"><i class='bx bx-tachometer'></i></span>
+                                <span class="result__value"><span data-count="10" data-suffix="+">0</span></span>
+                                <span class="result__label">KPIs in Power BI</span>
+                                <span class="result__meta">Management reporting dashboard</span>
+                                <span class="result__bar"><i style="--w: 66%"></i></span>
+                            </a>
+                            <a class="result" href="#projects" style="--c: var(--p-accent)">
+                                <span class="result__icon"><i class='bx bx-data'></i></span>
+                                <span class="result__value"><span data-count="50" data-suffix="K+">0</span></span>
+                                <span class="result__label">Records analyzed</span>
+                                <span class="result__meta">Across telecom, sales, SaaS &amp; research</span>
+                                <span class="result__bar"><i style="--w: 90%"></i></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="toolkit">
+                        <span>SQL</span><span>Python</span><span>Power BI</span><span>Excel</span><span>Power Query</span><span>scikit-learn</span><span>Streamlit</span><span>Ollama</span>
+                    </div>
+
+                    <div class="now">
+                        <span class="now__label"><i class='bx bx-loader-circle bx-spin'></i>Now</span>
+                        <span class="now__text" id="now-text">Building Personal AI Data Analyst with Streamlit + Ollama</span>
+                    </div>
                 </div>
 
                 <aside class="about__panel">
                     <div class="about__panel-card">
-                        <p class="about__panel-eyebrow">Professional Snapshot</p>
-                        <h3 class="about__panel-title">Analytics, reporting, and business intelligence with a
-                            practical decision-making focus.</h3>
-                        <ul class="about__panel-list">
-                            <li>Hands-on portfolio across telecom, sales, SaaS, and research analytics.</li>
-                            <li>Comfortable with SQL, Python, Excel, Power BI, Power Query, and dashboard reporting.
-                            </li>
-                            <li>Focused on churn reduction, revenue optimization, KPI tracking, and stakeholder-ready
-                                insights.</li>
+                        <div class="about__panel-top">
+                            <p class="about__panel-eyebrow">Professional Snapshot</p>
+                            <span class="about__panel-live"><span class="live-dot"></span>Live</span>
+                        </div>
+                        <h3 class="about__panel-title">Analytics that ends in a decision: churn, upsell, revenue and
+                            KPI reporting.</h3>
+                        <ul class="about__panel-list about__panel-list--checks">
+                            <li><i class='bx bx-check'></i>Predicted churn and tuned models for recall, not just accuracy.</li>
+                            <li><i class='bx bx-check'></i>Ranked customers by upsell value so teams know who to call first.</li>
+                            <li><i class='bx bx-check'></i>Built SQL + Python pipelines that feed Power BI dashboards.</li>
                         </ul>
+                        <svg class="about__panel-spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+                            <path class="spark-area" d="M0 52 C30 48 45 44 70 40 S115 42 140 32 S190 26 215 20 S265 14 300 6 L300 60 L0 60 Z"/>
+                            <path class="spark-line" d="M0 52 C30 48 45 44 70 40 S115 42 140 32 S190 26 215 20 S265 14 300 6"/>
+                            <circle class="spark-dot" cx="300" cy="6" r="3.5"/>
+                        </svg>
                         <div class="about__stats">
                             <div class="about__stat">
                                 <span>Projects</span>
-                                <strong>7+</strong>
+                                <strong><span data-count="7" data-suffix="+">0</span></strong>
                             </div>
                             <div class="about__stat">
                                 <span>Records</span>
-                                <strong>50K+</strong>
+                                <strong><span data-count="50" data-suffix="K+">0</span></strong>
                             </div>
                             <div class="about__stat">
-                                <span>Focus</span>
-                                <strong>BI &amp; Analytics</strong>
+                                <span>Recall lift</span>
+                                <strong><span data-count="20" data-prefix="~" data-suffix="%">0</span></strong>
                             </div>
                         </div>
                     </div>
