@@ -28,6 +28,44 @@
     onScroll();
   }
 
+  /* ---------- About: live results ---------- */
+  (function () {
+    var box = document.getElementById('about-results');
+    var nums = document.querySelectorAll('#about [data-count]');
+    function run() {
+      if (box) box.classList.add('is-live');
+      nums.forEach(function (el) {
+        var target = +el.getAttribute('data-count'), pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+        var t0 = null, dur = reduce ? 1 : 1500;
+        (function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = pre + Math.round(target * e).toLocaleString('en-US') + suf;
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }
+    var about = document.getElementById('about');
+    if (about && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en, obs) {
+        if (en[0].isIntersecting) { run(); obs.disconnect(); }
+      }, { threshold: 0.25 }).observe(about);
+    } else { run(); }
+
+    var now = document.getElementById('now-text');
+    var lines = [
+      'Building Personal AI Data Analyst with Streamlit + Ollama',
+      'Preparing for Microsoft Power BI Data Analyst (PL-300)',
+      'Completing the Google Advanced Data Analytics Certificate',
+      'Open to remote and on-site Data Analyst roles'
+    ];
+    var li = 0;
+    if (now && !reduce) setInterval(function () {
+      now.classList.add('is-out');
+      setTimeout(function () { li = (li + 1) % lines.length; now.textContent = lines[li]; now.classList.remove('is-out'); }, 400);
+    }, 3800);
+  })();
+
   /* ---------- Dashboard ---------- */
   var dash = document.getElementById('dash');
   if (!dash) return;
