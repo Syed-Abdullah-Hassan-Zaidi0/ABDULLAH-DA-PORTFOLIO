@@ -526,15 +526,22 @@
                 <article class="project__item">
                     <button type="button" class="project__card-trigger" data-project="saas"
                         aria-label="Open SaaS Upsell Analytics Project"></button>
+                    <div class="project__live">
+                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/-SaaS-User-Analytics-Upsell-Strategy/"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bx-link-external' aria-hidden="true"></i>
+                            <span>Live dashboard</span>
+                        </a>
+                    </div>
                     <div class="project__media">
-                        <img src="assets/img/saas.jpg" alt="Preview image for SaaS Upsell Analytics Project"
+                        <img src="assets/img/saas-dashboard.jpg" alt="Preview image for SaaS Upsell Analytics Project"
                             class="project__img">
                     </div>
                     <div class="project__content">
                         <p class="project__tag">SaaS Analytics | User Segmentation</p>
                         <h3 class="project__title">SaaS Upsell Analytics Project</h3>
                         <p class="project__description">Behavior and revenue analysis for SaaS users, combining SQL,
-                            machine learning, and Power BI to uncover upgrade opportunities.</p>
+                            machine learning, and Power BI to uncover upgrade opportunities. Uses simulated data.</p>
                     </div>
                     <div class="project__footer">
                         <span class="project__card-note">Click the card to open the full project page.</span>
@@ -863,7 +870,6 @@
     <script src="assets/js/adidas-pdf.js"></script>
     <script src="assets/js/us-aqi-pdf.js"></script>
     <script src="assets/js/upsell-pdf.js"></script>
-    <script src="assets/js/saas-pdf.js"></script>
 <script>
     const form = document.getElementById('contactForm');
     const successMessage = document.getElementById('successMessage');
@@ -1501,16 +1507,24 @@
         saas: {
             eyebrow: 'SaaS Revenue Analytics Study',
             title: 'Welcome to SaaS User Analytics & Upsell Strategy',
-            image: 'assets/img/saas.jpg',
+            image: 'assets/img/saas-dashboard.jpg',
+            imageContain: true,
+            imageBackground: '#E6F2EF',
             imageAlt: 'SaaS User Analytics and Upsell Strategy',
             intro: 'This project analyzes SaaS user behavior, feature adoption, and revenue patterns to uncover upsell opportunities, segment users with machine learning, and support revenue-focused decision-making through an interactive Power BI dashboard.',
-            tags: ['Python', 'SQLite', 'K-Means', 'Power BI'],
+            tags: ['Python', 'SQLite', 'K-Means', 'Power BI', 'Simulated data'],
             github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/-SaaS-User-Analytics-Upsell-Strategy',
-            pdf: (window.embeddedProjectPdfs && window.embeddedProjectPdfs.saas) || 'assets/files/saas.pdf',
-            pdfInHero: true,
-            pdfTitle: 'SaaS Dashboard PDF Viewer',
+            primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/-SaaS-User-Analytics-Upsell-Strategy/',
+            primaryActionIcon: 'bx bx-link-external',
+            primaryActionLabel: 'Open live dashboard',
+            primaryActionOnTop: true,
             bodyHtml: `
                 <div class="project-page__grid">
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>About the Data</h3>
+                        <p>This project uses simulated data, generated in Python to practise SaaS analytics. It does not describe a real company.</p>
+                    </section>
+
                     <section class="project-page__section project-page__section--wide">
                         <h3>Problem Statement</h3>
                         <p>SaaS companies often focus heavily on churn reduction, but sustainable revenue growth depends on identifying existing users who are likely to upgrade. This project analyzes user behavior, feature adoption, and revenue patterns to uncover upsell opportunities and support revenue-driven decision-making.</p>
@@ -1656,6 +1670,15 @@
                             <li>ML cluster-based filtering</li>
                             <li>Interactive slicers for Plan Type, Signup Month, User Segment, and Cluster</li>
                         </ul>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Repository Link</h3>
+                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/-SaaS-User-Analytics-Upsell-Strategy"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bxl-github' aria-hidden="true"></i>
+                            <span>View on GitHub</span>
+                        </a>
                     </section>
 
                     <section class="project-page__section project-page__section--wide">
@@ -2282,7 +2305,7 @@
             `;
         }
 
-        return `<img src="${project.image}" alt="${project.imageAlt}" class="project-page__hero-image"${project.imageContain ? ' style="object-fit: contain; background: #0E0E12"' : ''}>`;
+        return `<img src="${project.image}" alt="${project.imageAlt}" class="project-page__hero-image"${project.imageContain ? ' style="object-fit: contain; background: ' + (project.imageBackground || '#0E0E12') + '"' : ''}>`;
     }
 
     function openProjectModal(projectId, triggerButton) {
