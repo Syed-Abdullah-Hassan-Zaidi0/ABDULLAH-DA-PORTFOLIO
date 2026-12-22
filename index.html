@@ -471,7 +471,7 @@
                     <button type="button" class="project__card-trigger" data-project="telecom"
                         aria-label="Open Telecom Customer Churn Prediction and Profit Optimization"></button>
                     <div class="project__media">
-                        <img src="assets/img/t.JPG"
+                        <img src="assets/img/telecom-dashboard.jpg"
                             alt="Preview image for Telecom Customer Churn Prediction and Profit Optimization"
                             class="project__img">
                     </div>
@@ -483,11 +483,18 @@
                     </div>
                     <div class="project__footer">
                         <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/telecom-churn-analytics"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
+                        <div class="project__links">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/telecom-churn-analytics/"
+                                target="_blank" rel="noopener noreferrer" class="project__github">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live dashboard</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/telecom-churn-analytics"
+                                target="_blank" rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>View on GitHub</span>
+                            </a>
+                        </div>
                     </div>
                 </article>
 
@@ -855,7 +862,6 @@
     <script src="assets/js/premium.js"></script>
     <script src="assets/js/adidas-pdf.js"></script>
     <script src="assets/js/us-aqi-pdf.js"></script>
-    <script src="assets/js/telecom-pdf.js"></script>
     <script src="assets/js/upsell-pdf.js"></script>
     <script src="assets/js/saas-pdf.js"></script>
 <script>
@@ -1065,14 +1071,15 @@
         telecom: {
             eyebrow: 'Predictive Analytics Case Study',
             title: 'Welcome to Telecom Customer Churn Prediction & Profit Optimization',
-            image: 'assets/img/t.JPG',
+            image: 'assets/img/telecom-dashboard.jpg',
+            imageContain: true,
             imageAlt: 'Telecom Customer Churn Prediction and Profit Optimization',
             intro: 'This project builds an end-to-end churn analytics solution that predicts which telecom customers are likely to leave, improves churn detection through model tuning, and applies profit-based business logic to decide which customers should actually be contacted.',
             tags: ['Python', 'Scikit-learn', 'Power BI', 'Profit Optimization'],
             github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/telecom-churn-analytics',
-            pdf: (window.embeddedProjectPdfs && window.embeddedProjectPdfs.telecom) || 'assets/files/telecom-churn.pdf',
-            pdfInHero: true,
-            pdfTitle: 'Telecom Churn Dashboard PDF Viewer',
+            primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/telecom-churn-analytics/',
+            primaryActionIcon: 'bx bx-link-external',
+            primaryActionLabel: 'Open live dashboard',
             bodyHtml: `
                 <div class="project-page__grid">
                     <section class="project-page__section project-page__section--wide">
@@ -1118,17 +1125,14 @@
                             </div>
                             <div class="project-page__kpi">
                                 <span>Customers to Contact</span>
-                                <strong>1,623</strong>
+                                <strong>863</strong>
                             </div>
                             <div class="project-page__kpi">
                                 <span>Total Expected Profit</span>
-                                <strong>$1.44M</strong>
-                            </div>
-                            <div class="project-page__kpi">
-                                <span>Loss from Ignored Customers</span>
-                                <strong>-2.54M</strong>
+                                <strong>$286K</strong>
                             </div>
                         </div>
+                        <p class="project-page__note">Figures are from the live dashboard. The contact list covers only customers who have not left yet, and expected profit rests on assumed values for churn loss, offer cost and success rate.</p>
                     </section>
 
                     <section class="project-page__section">
@@ -1174,6 +1178,10 @@
                                 <strong>Threshold Optimization</strong>
                                 <p>Instead of keeping the default threshold of 0.50, the notebook used churn probabilities from <code class="project-page__formula">model.predict_proba(X_test_scaled)[:, 1]</code> and applied a custom threshold of <code class="project-page__formula">0.30</code>. This pushed churn recall to <strong>30%</strong> with about <strong>78% accuracy</strong>, and the confusion matrix improved to <code class="project-page__formula">[[1474, 78], [390, 171]]</code>.</p>
                             </li>
+                            <li>
+                                <strong>Leakage Fix for the Live Dashboard</strong>
+                                <p>The notebook model included <code class="project-page__formula">customerID</code> as a feature, so it memorized individual customers. The live dashboard uses a model trained without it and scored with 5-fold cross-validation, which reaches a <strong>ROC-AUC of 0.845</strong> and <strong>67% churn recall</strong> at a 0.40 threshold.</p>
+                            </li>
                         </ol>
                         <p class="project-page__note">Notebook insight: the strongest modeling lesson in this project is that recall matters more than accuracy in telecom churn, because missed churners are more expensive than manageable false positives.</p>
                     </section>
@@ -1206,7 +1214,8 @@
                         <ul>
                             <li><strong>Overall Business Health:</strong> KPI cards for total customers, churn rate, customers to contact, and total expected profit.</li>
                             <li><strong>Churn Risk Distribution:</strong> A churn probability chart that highlights the critical high-risk segment.</li>
-                            <li><strong>Profit Analysis:</strong> Visual comparison of expected profit before and after targeted retention logic.</li>
+                            <li><strong>Churn Drivers:</strong> Churn rate by contract, tenure, and payment method.</li>
+                            <li><strong>Profit Analysis:</strong> Expected profit of the contact list compared with everyone else.</li>
                             <li><strong>Actionable Customer List:</strong> A manager-ready table with customer ID, churn probability, expected profit, and action flags.</li>
                         </ul>
                     </section>
@@ -1214,6 +1223,15 @@
                     <section class="project-page__section">
                         <h3>Power BI Output Fields</h3>
                         <p>The notebook prepares the final dataset for Power BI by enriching the original customer data with fields such as <code class="project-page__formula">CLV</code>, <code class="project-page__formula">HighRiskChurn</code>, <code class="project-page__formula">ChurnProbability</code>, and <code class="project-page__formula">ExpectedProfit</code>.</p>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Repository Link</h3>
+                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/telecom-churn-analytics"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bxl-github' aria-hidden="true"></i>
+                            <span>View on GitHub</span>
+                        </a>
                     </section>
 
                     <section class="project-page__section">
@@ -2263,7 +2281,7 @@
             `;
         }
 
-        return `<img src="${project.image}" alt="${project.imageAlt}" class="project-page__hero-image">`;
+        return `<img src="${project.image}" alt="${project.imageAlt}" class="project-page__hero-image"${project.imageContain ? ' style="object-fit: contain; background: #0E0E12"' : ''}>`;
     }
 
     function openProjectModal(projectId, triggerButton) {
@@ -2593,6 +2611,12 @@
     .project__github:hover {
         transform: translateY(-1px);
         box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
+    }
+
+    .project__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
     }
 
     .project__github--placeholder {
