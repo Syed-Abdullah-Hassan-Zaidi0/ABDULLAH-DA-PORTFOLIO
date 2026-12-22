@@ -502,8 +502,15 @@
                 <article class="project__item">
                     <button type="button" class="project__card-trigger" data-project="upsell"
                         aria-label="Open Revenue-Focused Customer Upsell Analytics"></button>
+                    <div class="project__live">
+                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/Revenue-Focused-Customer-Upsell-Analytics/"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bx-link-external' aria-hidden="true"></i>
+                            <span>Live dashboard</span>
+                        </a>
+                    </div>
                     <div class="project__media">
-                        <img src="assets/img/upsell.png"
+                        <img src="assets/img/upsell-dashboard.jpg"
                             alt="Preview image for Revenue-Focused Customer Upsell Analytics" class="project__img">
                     </div>
                     <div class="project__content">
@@ -869,7 +876,6 @@
     <script src="assets/js/premium.js"></script>
     <script src="assets/js/adidas-pdf.js"></script>
     <script src="assets/js/us-aqi-pdf.js"></script>
-    <script src="assets/js/upsell-pdf.js"></script>
 <script>
     const form = document.getElementById('contactForm');
     const successMessage = document.getElementById('successMessage');
@@ -1277,14 +1283,17 @@
         upsell: {
             eyebrow: 'Revenue Growth Case Study',
             title: 'Welcome to Revenue-Focused Customer Upsell Analytics',
-            image: 'assets/img/upsell.png',
+            image: 'assets/img/upsell-dashboard.jpg',
+            imageContain: true,
+            imageBackground: '#FBEDF1',
             imageAlt: 'Revenue-Focused Customer Upsell Analytics',
             intro: 'This project identifies existing telecom customers who are most likely to upgrade plans or purchase add-on services. Instead of focusing on churn reduction, it takes a revenue-first approach and turns customer data into upsell probability, business priority, and dashboard-ready targeting insights.',
             tags: ['Python', 'Decision Tree', 'SQLite', 'Power BI'],
             github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/Revenue-Focused-Customer-Upsell-Analytics',
-            pdf: (window.embeddedProjectPdfs && window.embeddedProjectPdfs.upsell) || 'assets/files/upsell-powerbi.pdf',
-            pdfInHero: true,
-            pdfTitle: 'Upsell Dashboard PDF Viewer',
+            primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/Revenue-Focused-Customer-Upsell-Analytics/',
+            primaryActionIcon: 'bx bx-link-external',
+            primaryActionLabel: 'Open live dashboard',
+            primaryActionOnTop: true,
             bodyHtml: `
                 <div class="project-page__grid">
                     <section class="project-page__section project-page__section--wide">
@@ -1322,11 +1331,11 @@
                         <h3>Dashboard Snapshot</h3>
                         <div class="project-page__kpis">
                             <div class="project-page__kpi">
-                                <span>Total Customers</span>
+                                <span>Customers Scored</span>
                                 <strong>1,407</strong>
                             </div>
                             <div class="project-page__kpi">
-                                <span>High Upsell Customers</span>
+                                <span>High-Priority Customers</span>
                                 <strong>352</strong>
                             </div>
                             <div class="project-page__kpi">
@@ -1334,14 +1343,24 @@
                                 <strong>24.77%</strong>
                             </div>
                             <div class="project-page__kpi">
-                                <span>High Upsell Monthly Revenue</span>
+                                <span>Monthly Charges, High Priority</span>
                                 <strong>$33.1K</strong>
                             </div>
                             <div class="project-page__kpi">
-                                <span>Expected Upsell Revenue</span>
-                                <strong>$32.65K</strong>
+                                <span>Average Charge, High Priority</span>
+                                <strong>$94.04</strong>
                             </div>
                         </div>
+                        <p class="project-page__note">The dashboard covers the 1,407 customers in the model's test set. Upsell probability shows how well a customer fits the business rule described below, not a measured chance of buying.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>Repository Link</h3>
+                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/Revenue-Focused-Customer-Upsell-Analytics"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bxl-github' aria-hidden="true"></i>
+                            <span>View on GitHub</span>
+                        </a>
                     </section>
 
                     <section class="project-page__section">
