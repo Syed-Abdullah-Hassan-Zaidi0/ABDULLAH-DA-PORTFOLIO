@@ -571,8 +571,15 @@
                 <article class="project__item">
                     <button type="button" class="project__card-trigger" data-project="airquality"
                         aria-label="Open US Air Quality Index"></button>
+                    <div class="project__live">
+                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/AirQualityIndexUsa/"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bx-link-external' aria-hidden="true"></i>
+                            <span>Live dashboard</span>
+                        </a>
+                    </div>
                     <div class="project__media">
-                        <img src="assets/img/1.PNG" alt="Preview image for US Air Quality Index project"
+                        <img src="assets/img/aqi-dashboard.jpg" alt="Preview image for US Air Quality Index project"
                             class="project__img">
                     </div>
                     <div class="project__content">
@@ -595,8 +602,15 @@
                 <article class="project__item">
                     <button type="button" class="project__card-trigger" data-project="adidas"
                         aria-label="Open Adidas Sales Analysis Dashboard"></button>
+                    <div class="project__live">
+                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/Adidas-Sales/"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bx-link-external' aria-hidden="true"></i>
+                            <span>Live dashboard</span>
+                        </a>
+                    </div>
                     <div class="project__media">
-                        <img src="assets/img/1ad.PNG" alt="Preview image for Adidas Sales Analysis Dashboard"
+                        <img src="assets/img/adidas-dashboard.jpg" alt="Preview image for Adidas Sales Analysis Dashboard"
                             class="project__img">
                     </div>
                     <div class="project__content">
@@ -881,8 +895,6 @@
     <!--===== MAIN JS =====-->
     <script src="assets/js/main.js"></script>
     <script src="assets/js/premium.js"></script>
-    <script src="assets/js/adidas-pdf.js"></script>
-    <script src="assets/js/us-aqi-pdf.js"></script>
 <script>
     const form = document.getElementById('contactForm');
     const successMessage = document.getElementById('successMessage');
@@ -1635,14 +1647,17 @@
         airquality: {
             eyebrow: 'Environmental Research Study',
             title: 'Welcome to US Air Quality Index',
-            image: 'assets/img/1.PNG',
+            image: 'assets/img/aqi-dashboard.jpg',
+            imageContain: true,
+            imageBackground: '#E9F3FA',
             imageAlt: 'US Air Quality Index',
             intro: 'This project analyzes United States air quality data from 1980 to 2022 to understand long-term AQI trends, regional differences, seasonal behavior, and the pollutants most responsible for poor air quality.',
             tags: ['Python', 'SQL', 'Power BI', 'Environmental Analytics'],
             github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/AirQualityIndexUsa',
-            pdf: (window.embeddedProjectPdfs && window.embeddedProjectPdfs.usAqi) || 'assets/files/us-aqi.pdf',
-            pdfInHero: true,
-            pdfTitle: 'AQI Dashboard PDF Viewer',
+            primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/AirQualityIndexUsa/',
+            primaryActionIcon: 'bx bx-link-external',
+            primaryActionLabel: 'Open live dashboard',
+            primaryActionOnTop: true,
             bodyHtml: `
                 <div class="project-page__grid">
                     <section class="project-page__section project-page__section--wide">
@@ -1675,30 +1690,30 @@
                         <div class="project-page__subsection">
                             <h4>1. Regional and Yearly AQI Trends</h4>
                             <ul>
-                                <li>Pacific West historically shows higher AQI values, with a visible peak around the early 2000s.</li>
-                                <li>Great Plains and Southeast generally exhibit lower AQI levels and better air quality.</li>
-                                <li>Most regions show a long-term decline in AQI, suggesting improving environmental conditions.</li>
+                                <li>Pacific West historically shows higher AQI values, falling from 68.2 in 1980 to about 40 in 2019.</li>
+                                <li>Great Plains (40.3) and Mountain West (43.5) have the lowest averages and better air quality.</li>
+                                <li>The national average AQI fell from 57.3 in 1980 to 41.9 in 2021, suggesting improving environmental conditions.</li>
                             </ul>
                         </div>
                         <div class="project-page__subsection">
                             <h4>2. Seasonal Air Quality Patterns</h4>
                             <ul>
-                                <li>Summer months show the highest AQI values, likely due to smog, wildfires, and increased vehicular emissions.</li>
-                                <li>Winter usually has the lowest AQI, indicating cleaner air in colder periods.</li>
+                                <li>Summer months show the highest AQI values (average 56.5), likely due to smog, wildfires, and increased vehicular emissions.</li>
+                                <li>Winter has the lowest AQI (39.1), indicating cleaner air in colder periods.</li>
                             </ul>
                         </div>
                         <div class="project-page__subsection">
                             <h4>3. State-Level Analysis</h4>
                             <ul>
-                                <li>California has the highest average AQI and appears as the most affected state.</li>
-                                <li>Hawaii consistently exhibits the best air quality due to lower industrial activity and geographic isolation.</li>
+                                <li>District of Columbia has the highest average AQI (70.4). Among the 50 states, California is highest (63.8).</li>
+                                <li>Hawaii has the lowest average AQI (26.6), likely due to lower industrial activity and geographic isolation.</li>
                             </ul>
                         </div>
                         <div class="project-page__subsection">
                             <h4>4. Pollution Categories and Key Pollutants</h4>
                             <ul>
-                                <li>Most AQI observations fall into the Good category, but notable portions remain Unhealthy and Very Unhealthy.</li>
-                                <li>Ozone (O3) and PM10 appear as the most prevalent contributors to poor air quality, while CO and NO2 play smaller roles.</li>
+                                <li>70.1% of readings fall into the Good category, and 5.4% are above AQI 100.</li>
+                                <li>Ozone (O3) is the main pollutant in 83% of the readings above AQI 100, followed by PM2.5 (9%). CO, NO2 and PM10 play smaller roles.</li>
                             </ul>
                         </div>
                     </section>
@@ -1767,14 +1782,17 @@
         adidas: {
             eyebrow: 'Business Intelligence Case Study',
             title: 'Welcome to Adidas Sales Analysis Dashboard',
-            image: 'assets/img/1ad.PNG',
+            image: 'assets/img/adidas-dashboard.jpg',
+            imageContain: true,
+            imageBackground: '#F0F5EE',
             imageAlt: 'Adidas Sales Analysis Dashboard',
             intro: 'This project focuses on analyzing the Adidas US sales dataset to extract actionable business insights through data cleaning, transformation, and interactive visualization.',
             tags: ['Microsoft Excel', 'Power BI', 'Sales Analytics', 'Dashboard'],
             github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/Adidas-Sales',
-            pdf: (window.embeddedProjectPdfs && window.embeddedProjectPdfs.adidas) || 'assets/files/adidas-sales.pdf',
-            pdfInHero: true,
-            pdfTitle: 'Dashboard PDF Viewer',
+            primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/Adidas-Sales/',
+            primaryActionIcon: 'bx bx-link-external',
+            primaryActionLabel: 'Open live dashboard',
+            primaryActionOnTop: true,
             bodyHtml: `
                 <div class="project-page__grid">
                     <section class="project-page__section project-page__section--wide">
@@ -1824,14 +1842,14 @@
                             </div>
                             <div class="project-page__kpi">
                                 <span class="project-page__kpi-label">Operating Margin</span>
-                                <strong class="project-page__kpi-value">42%</strong>
+                                <strong class="project-page__kpi-value">36.9%</strong>
                             </div>
                             <div class="project-page__kpi">
                                 <span class="project-page__kpi-label">Units Sold</span>
-                                <strong class="project-page__kpi-value">2M</strong>
+                                <strong class="project-page__kpi-value">2.48M</strong>
                             </div>
                         </div>
-                        <p class="project-page__note">These KPIs provide a fast overview of overall business performance.</p>
+                        <p class="project-page__note">These KPIs provide a fast overview of overall business performance. Margin is total operating profit divided by total sales, and sales are taken as given in the dataset.</p>
                     </section>
 
                     <section class="project-page__section project-page__section--wide">
@@ -1840,7 +1858,7 @@
                             <h4>a. Sales Trend Over Time</h4>
                             <ul>
                                 <li>A monthly sales line chart shows fluctuations throughout the year.</li>
-                                <li>Peak sales occur around mid-year, especially in July and August, indicating seasonal demand.</li>
+                                <li>Sales peak in July 2021 ($78.3M), with December 2021 close behind ($77.8M).</li>
                                 <li>Lower sales periods help identify potential off-season trends.</li>
                             </ul>
                         </div>
@@ -1855,7 +1873,7 @@
                         <div class="project-page__subsection">
                             <h4>c. Sales by Region</h4>
                             <ul>
-                                <li>A donut chart breaks down contribution by West, Northeast, Southeast, South, and Midwest.</li>
+                                <li>A bar chart breaks down contribution by West, Northeast, Southeast, South, and Midwest.</li>
                                 <li>Helps compare regional performance and identify dominant markets.</li>
                             </ul>
                         </div>
@@ -1880,8 +1898,8 @@
                     <section class="project-page__section">
                         <h3>6. Interactivity Features</h3>
                         <ul>
-                            <li><strong>Region filter:</strong> Allows users to analyze specific geographic areas.</li>
-                            <li><strong>Date filter:</strong> Enables time-based analysis across different periods.</li>
+                            <li><strong>Region and state filters:</strong> Allow users to analyze specific geographic areas.</li>
+                            <li><strong>Year, retailer and sales method filters:</strong> Narrow every chart to one part of the business.</li>
                         </ul>
                         <p class="project-page__note">These interactive elements allow users to dynamically explore the data.</p>
                     </section>
