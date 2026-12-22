@@ -120,7 +120,7 @@
                     <h2 class="about__subtitle">Syed Abdullah Hassan Zaidi</h2>
                     <p class="about__lead">I turn raw data into decisions that move revenue.</p>
                     <p class="about__text">In my telecom work I improved churn-model recall by <strong>~20%</strong>
-                        across <strong>7,000+ customers</strong>, scored <strong>6,000+ customers</strong> for upsell
+                        across <strong>7,000+ customers</strong>, scored <strong>3,400+ customers</strong> for upsell
                         priority and delivered Power BI reporting with <strong>10+ KPIs</strong> for management. I work
                         end to end, from SQL and Python pipelines to stakeholder-ready dashboards, and I'm now building
                         LLM-powered analytics tools on top of that foundation.</p>
@@ -140,7 +140,7 @@
                             </a>
                             <a class="result" href="#projects" style="--c: var(--p-accent-3)">
                                 <span class="result__icon"><i class='bx bx-user-check'></i></span>
-                                <span class="result__value"><span data-count="6000" data-suffix="+">0</span></span>
+                                <span class="result__value"><span data-count="3400" data-suffix="+">0</span></span>
                                 <span class="result__label">Customers scored</span>
                                 <span class="result__meta">Upsell priority · High / Medium / Low</span>
                                 <span class="result__bar"><i style="--w: 74%"></i></span>
@@ -261,7 +261,7 @@
                     </div>
                     <div class="card kpi" style="--kpi: var(--p-accent-3)">
                         <div class="kpi__label"><i class='bx bx-user-check'></i>Customers scored</div>
-                        <div class="kpi__value"><span data-count="6000" data-suffix="+">0</span></div>
+                        <div class="kpi__value"><span data-count="3400" data-suffix="+">0</span></div>
                         <div class="kpi__delta">▲ upsell priority model</div>
                         <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 22 L18 24 L34 18 L50 20 L66 12 L82 15 L98 9 L118 7"/></svg>
                     </div>
@@ -517,7 +517,7 @@
                         <p class="project__tag">Customer Analytics | Revenue Strategy</p>
                         <h3 class="project__title">Revenue-Focused Customer Upsell Analytics</h3>
                         <p class="project__description">Revenue-focused telecom analytics project that ranks customers
-                            by upsell potential using Python, SQL, and Power BI.</p>
+                            for upsell and picks the best add-on for each one, using Python, SQL, and Power BI.</p>
                     </div>
                     <div class="project__footer">
                         <span class="project__card-note">Click the card to open the full project page.</span>
@@ -1287,8 +1287,8 @@
             imageContain: true,
             imageBackground: '#FBEDF1',
             imageAlt: 'Revenue-Focused Customer Upsell Analytics',
-            intro: 'This project identifies existing telecom customers who are most likely to upgrade plans or purchase add-on services. Instead of focusing on churn reduction, it takes a revenue-first approach and turns customer data into upsell probability, business priority, and dashboard-ready targeting insights.',
-            tags: ['Python', 'Decision Tree', 'SQLite', 'Power BI'],
+            intro: 'This project finds which current telecom customers to contact first and which add-on to offer each of them. It scores 3,492 customers with Python, stores the results in SQL and shows them in a Power BI dashboard.',
+            tags: ['Python', 'Logistic Regression', 'SQLite', 'Power BI'],
             github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/Revenue-Focused-Customer-Upsell-Analytics',
             primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/Revenue-Focused-Customer-Upsell-Analytics/',
             primaryActionIcon: 'bx bx-link-external',
@@ -1297,61 +1297,35 @@
             bodyHtml: `
                 <div class="project-page__grid">
                     <section class="project-page__section project-page__section--wide">
-                        <h3>Problem Statement</h3>
-                        <p>Telecom companies already have a large customer base, but sustainable revenue growth depends on identifying existing customers who are most likely to upgrade plans or purchase add-on services. While many telecom analytics projects focus on churn prediction, this project asks a different business question: which existing customers should be targeted for upselling?</p>
-                    </section>
-
-                    <section class="project-page__section">
-                        <h3>Project Objective</h3>
-                        <ul>
-                            <li>Identify high-potential customers for upsell.</li>
-                            <li>Assign upsell probability and business priority levels.</li>
-                            <li>Help teams focus on revenue-generating customers.</li>
-                            <li>Deliver actionable business insights, not just model predictions.</li>
-                        </ul>
-                    </section>
-
-                    <section class="project-page__section">
-                        <h3>Project Positioning</h3>
-                        <p><strong>Not</strong> a churn prediction project.</p>
-                        <p><strong>Yes</strong> an upsell opportunity prediction project.</p>
-                    </section>
-
-                    <section class="project-page__section project-page__section--wide">
-                        <h3>Tools &amp; Technologies Used</h3>
-                        <ul>
-                            <li><strong>Python and Jupyter Notebook:</strong> pandas, numpy, scikit-learn, matplotlib</li>
-                            <li><strong>Machine Learning:</strong> Decision Tree Classifier</li>
-                            <li><strong>Database and Querying:</strong> SQL and SQLite</li>
-                            <li><strong>Visualization:</strong> Power BI</li>
-                        </ul>
+                        <h3>Business Question</h3>
+                        <p>A telecom company has thousands of current customers and a small sales team. Which customers should it contact first, and which add-on should it offer each of them?</p>
                     </section>
 
                     <section class="project-page__section project-page__section--wide">
                         <h3>Dashboard Snapshot</h3>
                         <div class="project-page__kpis">
                             <div class="project-page__kpi">
+                                <span>Customers in the Data</span>
+                                <strong>7,043</strong>
+                            </div>
+                            <div class="project-page__kpi">
                                 <span>Customers Scored</span>
-                                <strong>1,407</strong>
+                                <strong>3,492</strong>
                             </div>
                             <div class="project-page__kpi">
                                 <span>High-Priority Customers</span>
-                                <strong>352</strong>
+                                <strong>1,318</strong>
                             </div>
                             <div class="project-page__kpi">
-                                <span>Avg Upsell Probability</span>
-                                <strong>24.77%</strong>
+                                <span>Expected Added Revenue a Month, High Priority</span>
+                                <strong>$7,420</strong>
                             </div>
                             <div class="project-page__kpi">
-                                <span>Monthly Charges, High Priority</span>
-                                <strong>$33.1K</strong>
-                            </div>
-                            <div class="project-page__kpi">
-                                <span>Average Charge, High Priority</span>
-                                <strong>$94.04</strong>
+                                <span>Average Likelihood, High Priority</span>
+                                <strong>74%</strong>
                             </div>
                         </div>
-                        <p class="project-page__note">The dashboard covers the 1,407 customers in the model's test set. Upsell probability shows how well a customer fits the business rule described below, not a measured chance of buying.</p>
+                        <p class="project-page__note">The likelihood is how often similar customers already have the add-on. It is not a measured purchase rate, because the data has no campaign results.</p>
                     </section>
 
                     <section class="project-page__section project-page__section--wide">
@@ -1363,162 +1337,88 @@
                         </a>
                     </section>
 
-                    <section class="project-page__section">
-                        <h3>Phase 1: Dataset Understanding</h3>
-                        <p>The project uses a telecom customer dataset containing tenure, monthly charges, total charges, contract type, payment method, internet services, and churn indicators. Churn-related data is used only as business logic for defining upsell potential, not as the prediction target itself.</p>
-                    </section>
-
-                    <section class="project-page__section">
-                        <h3>Phase 2: Data Cleaning &amp; Preparation</h3>
-                        <ul>
-                            <li>Renamed columns for consistency using a lowercase underscore naming format.</li>
-                            <li>Handled numerical and categorical variables separately.</li>
-                            <li>Removed unnecessary fields and kept only relevant modeling columns.</li>
-                            <li>Checked missing values and prepared the dataset for encoding and modeling.</li>
-                        </ul>
-                    </section>
-
                     <section class="project-page__section project-page__section--wide">
-                        <h3>Important Notebook Implementation</h3>
+                        <h3>How It Works</h3>
                         <ol class="project-page__steps">
                             <li>
-                                <strong>Column Standardization</strong>
-                                <p>The notebook normalizes field names with <code class="project-page__formula">df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_").str.replace("-", "_")</code> so later SQL and Python steps remain consistent.</p>
+                                <strong>Choose who can be offered something</strong>
+                                <p>Customers who left (1,869), have no internet (1,413) or already have all six add-ons (269) are left out. That leaves 3,492 customers.</p>
                             </li>
                             <li>
-                                <strong>Relevant Feature Selection</strong>
-                                <p>The working modeling table keeps focused columns such as <code class="project-page__formula">tenure_months</code>, <code class="project-page__formula">monthly_charges</code>, <code class="project-page__formula">total_charges</code>, <code class="project-page__formula">internet_service</code>, <code class="project-page__formula">contract</code>, <code class="project-page__formula">payment_method</code>, and <code class="project-page__formula">churn_value</code>.</p>
+                                <strong>Find the add-on prices</strong>
+                                <p>The data has no price list. A linear regression on the monthly charge recovers it with an R² of 0.9988: $5 for security, backup, device protection and tech support, and $10 for each streaming service.</p>
                             </li>
                             <li>
-                                <strong>Upsell Target Creation</strong>
-                                <p>Because no direct upsell label existed, the notebook created <code class="project-page__formula">upsell_target</code> with business logic using <code class="project-page__formula">np.where(...)</code>. A customer is marked high upsell potential only when <code class="project-page__formula">churn_value == 0</code>, <code class="project-page__formula">monthly_charges</code> is above median, and <code class="project-page__formula">tenure_months</code> is above median.</p>
+                                <strong>Model who has each add-on</strong>
+                                <p>One logistic regression per add-on learns which kinds of customers have it. Monthly and total charges are left out, because they already include the add-on price and would give away the answer.</p>
                             </li>
                             <li>
-                                <strong>Encoding</strong>
-                                <p>Categorical variables are transformed with <code class="project-page__formula">pd.get_dummies(X, drop_first=True)</code> so the Decision Tree can learn from structured numeric input.</p>
+                                <strong>Score each customer fairly</strong>
+                                <p>With 5-fold cross-validation, every customer is scored by a model that did not see them.</p>
+                            </li>
+                            <li>
+                                <strong>Pick the best offer</strong>
+                                <p>For each add-on a customer does not have, expected added revenue = likelihood × monthly price. The highest one is the best offer.</p>
+                            </li>
+                            <li>
+                                <strong>Set the priority</strong>
+                                <p>A likelihood of 60% or more is <strong>High</strong>, 40% to 60% is <strong>Medium</strong>, and below 40% is <strong>Low</strong>.</p>
                             </li>
                         </ol>
                     </section>
 
                     <section class="project-page__section">
-                        <h3>Phase 3: Exploratory Data Analysis</h3>
+                        <h3>Model Quality</h3>
                         <ul>
-                            <li>Reviewed customer tenure distribution and monthly charge behavior.</li>
-                            <li>Compared upsell groups using descriptive analysis and business intuition.</li>
-                            <li>Notebook insight: customers with upsell target <code class="project-page__formula">1</code> showed much higher average tenure than low-potential customers.</li>
-                        </ul>
-                    </section>
-
-                    <section class="project-page__section">
-                        <h3>Phase 4: Business-Driven Target Definition</h3>
-                        <p>This project did not rely on a pre-labeled upsell field. Instead, a business-driven target variable was engineered so the model could learn what a high upsell opportunity looks like in a telecom context.</p>
-                        <ul>
-                            <li><strong>1:</strong> High Upsell Potential</li>
-                            <li><strong>0:</strong> Low Upsell Potential</li>
-                        </ul>
-                    </section>
-
-                    <section class="project-page__section project-page__section--wide">
-                        <h3>Phase 5: Machine Learning Model</h3>
-                        <p>The notebook uses a Decision Tree because it is highly interpretable, easy to explain to stakeholders, and more suitable than a black-box model for an analytics-focused business project.</p>
-                        <ol class="project-page__steps">
-                            <li>
-                                <strong>Train-Test Split</strong>
-                                <p>The encoded feature matrix is split using <code class="project-page__formula">train_test_split(X_encoded, y, test_size=0.2, random_state=42)</code> to preserve a clean evaluation set.</p>
-                            </li>
-                            <li>
-                                <strong>Decision Tree Training</strong>
-                                <p>The core model is <code class="project-page__formula">DecisionTreeClassifier(max_depth=4, random_state=42)</code>. The limited depth keeps the tree readable and reduces overfitting risk.</p>
-                            </li>
-                            <li>
-                                <strong>Model Accuracy</strong>
-                                <p>The notebook reports a train accuracy of about <strong>0.9925</strong> and a test accuracy of about <strong>0.9893</strong>. Because the target was rule-based, strong accuracy is expected here, and the close train-test scores indicate stable rule learning rather than uncontrolled overfitting.</p>
-                            </li>
-                            <li>
-                                <strong>Probability Scoring</strong>
-                                <p>Upsell probability is generated with <code class="project-page__formula">upsell_prob = tree_model.predict_proba(X_test)</code> and the positive-class score is stored as <code class="project-page__formula">upsell_prob[:, 1]</code>.</p>
-                            </li>
-                            <li>
-                                <strong>Priority Assignment</strong>
-                                <p>The notebook converts probability into business-ready categories through a small rule function: <code class="project-page__formula">&gt;= 0.7</code> becomes <strong>High</strong>, <code class="project-page__formula">&gt;= 0.4</code> becomes <strong>Medium</strong>, and lower values become <strong>Low</strong>.</p>
-                            </li>
-                        </ol>
-                    </section>
-
-                    <section class="project-page__section">
-                        <h3>Model Outputs</h3>
-                        <ul>
-                            <li><code class="project-page__formula">upsell_probability</code></li>
-                            <li><code class="project-page__formula">upsell_prediction</code></li>
-                            <li><code class="project-page__formula">upsell_priority</code></li>
-                        </ul>
-                    </section>
-
-                    <section class="project-page__section">
-                        <h3>Explainability Features</h3>
-                        <ul>
-                            <li>Feature importance is calculated using <code class="project-page__formula">tree_model.feature_importances_</code>.</li>
-                            <li>The tree is visualized with <code class="project-page__formula">plot_tree(..., filled=True)</code> for stakeholder-friendly explanation.</li>
-                            <li>Notebook insight: total charges appears as the strongest driver, followed by monthly charges and churn-related stability.</li>
-                        </ul>
-                    </section>
-
-                    <section class="project-page__section project-page__section--wide">
-                        <h3>Phase 6: SQL Integration</h3>
-                        <p>SQL was included to simulate a practical analytics workflow where model outputs are stored in a database and reused by analysts or reporting tools without needing Python.</p>
-                        <ul>
-                            <li>Predictions are exported to CSV and written into SQLite with <code class="project-page__formula">X_test_copy.to_sql("upsell_predictions", conn, if_exists="replace", index=False)</code>.</li>
-                            <li>The <code class="project-page__formula">upsell_predictions</code> table supports business-focused SQL queries for high upsell customers, revenue-oriented segments, and priority analysis.</li>
-                            <li>Power BI-ready extracts are prepared by reading the SQLite table back into pandas and exporting the final reporting dataset.</li>
-                        </ul>
-                    </section>
-
-                    <section class="project-page__section project-page__section--wide">
-                        <h3>Phase 7: Power BI Visualization</h3>
-                        <p>The dashboard is designed for business teams rather than technical users, so the focus is on actionability, clear priorities, and direct revenue interpretation.</p>
-                        <ul>
-                            <li>Top Upsell Customers table</li>
-                            <li>Upsell Priority Distribution</li>
-                            <li>Revenue vs Upsell Probability</li>
-                            <li>Tenure-based Upsell Insights</li>
+                            <li>Average AUC of <strong>0.765</strong> across the six add-ons, where 0.5 is guessing and 1.0 is perfect.</li>
+                            <li>Logistic regression beat a decision tree (0.747) on every add-on.</li>
+                            <li>Predictions of 70% to 80% average 75%, and 74% of those customers have the add-on.</li>
                         </ul>
                     </section>
 
                     <section class="project-page__section">
                         <h3>Key Business Insights</h3>
                         <ul>
-                            <li>Customers with longer tenure and higher monthly charges show stronger upsell potential.</li>
-                            <li>Upsell opportunities are concentrated in a smaller, high-value customer segment.</li>
-                            <li>The Decision Tree provides clear, explainable reasons for why a customer should be targeted.</li>
+                            <li>Two-year contract customers are high priority 79% of the time, against 15% on month-to-month contracts.</li>
+                            <li>After four years, 68% of scored customers are high priority. In the first year it is 5%.</li>
+                            <li>The top 1,000 customers hold 48% of the total expected value.</li>
+                            <li>A streaming service is the best offer for 1,963 of the 3,492 customers.</li>
                         </ul>
                     </section>
 
                     <section class="project-page__section">
-                        <h3>What This Project Demonstrates</h3>
+                        <h3>SQL Analysis</h3>
+                        <p>The notebook saves its results to a SQLite database. Nine queries answer the business questions, using window functions and a CTE.</p>
                         <ul>
-                            <li>End-to-end data analytics workflow</li>
-                            <li>Business thinking beyond churn prediction</li>
-                            <li>Beginner-friendly machine learning with explainability</li>
-                            <li>SQL integration with analytics pipelines</li>
-                            <li>Professional Power BI dashboarding and stakeholder communication</li>
+                            <li>Size and value of each priority group</li>
+                            <li>Top 20 customers to contact first</li>
+                            <li>Best three customers for each add-on</li>
+                            <li>Share of value held by the top 1,000 customers</li>
+                        </ul>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Power BI Dashboard</h3>
+                        <ul>
+                            <li>Best offer for each customer, by priority</li>
+                            <li>Likelihood against time with the company</li>
+                            <li>High-priority rate by tenure and by contract</li>
+                            <li>A ranked list of customers to contact first</li>
                         </ul>
                     </section>
 
                     <section class="project-page__section project-page__section--wide">
-                        <h3>Project Structure</h3>
-                        <ul>
-                            <li><code class="project-page__formula">data/</code> contains the original telecom dataset.</li>
-                            <li><code class="project-page__formula">notebook_SQL/Revenue_Analysis.ipynb</code> contains cleaning, EDA, target creation, model training, and export steps.</li>
-                            <li><code class="project-page__formula">notebook_SQL/upsell.db</code> stores model outputs in SQLite.</li>
-                            <li><code class="project-page__formula">notebook_SQL/queries.sql</code> contains business-focused SQL analysis.</li>
-                            <li><code class="project-page__formula">notebook_SQL/upsell_predictions.csv</code> stores model outputs for reporting.</li>
-                            <li><code class="project-page__formula">PowerBI/upsell_powerbi.csv</code> and <code class="project-page__formula">PowerBI/Upsell_POwerbi.pbix</code> support the final dashboard.</li>
-                        </ul>
+                        <h3>Limits and Next Step</h3>
+                        <p>Expected added revenue is an estimate for ranking customers, not a forecast. The next step would be a small test campaign: contact a random half of the high-priority group and compare the results.</p>
                     </section>
 
                     <section class="project-page__section project-page__section--wide">
-                        <h3>Conclusion</h3>
-                        <p>This project shows how analytics and machine learning can support revenue growth, not just loss reduction. By focusing on upsell opportunities, it aligns technical modeling with real business impact and helps business teams target the customers most likely to generate additional value.</p>
+                        <h3>Tools and Files</h3>
+                        <ul>
+                            <li><strong>Python:</strong> pandas, scikit-learn and matplotlib in <code class="project-page__formula">notebook_SQL/Revenue_Analysis.ipynb</code></li>
+                            <li><strong>SQL:</strong> <code class="project-page__formula">notebook_SQL/queries.sql</code> on the SQLite database <code class="project-page__formula">notebook_SQL/upsell.db</code></li>
+                            <li><strong>Power BI:</strong> <code class="project-page__formula">PowerBI/Customer Upsell Dashboard.pbix</code></li>
+                        </ul>
                     </section>
                 </div>
             `
