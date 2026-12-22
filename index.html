@@ -470,6 +470,13 @@
                 <article class="project__item">
                     <button type="button" class="project__card-trigger" data-project="telecom"
                         aria-label="Open Telecom Customer Churn Prediction and Profit Optimization"></button>
+                    <div class="project__live">
+                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/telecom-churn-analytics/"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bx-link-external' aria-hidden="true"></i>
+                            <span>Live dashboard</span>
+                        </a>
+                    </div>
                     <div class="project__media">
                         <img src="assets/img/telecom-dashboard.jpg"
                             alt="Preview image for Telecom Customer Churn Prediction and Profit Optimization"
@@ -483,18 +490,11 @@
                     </div>
                     <div class="project__footer">
                         <span class="project__card-note">Click the card to open the full project page.</span>
-                        <div class="project__links">
-                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/telecom-churn-analytics/"
-                                target="_blank" rel="noopener noreferrer" class="project__github">
-                                <i class='bx bx-link-external' aria-hidden="true"></i>
-                                <span>Live dashboard</span>
-                            </a>
-                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/telecom-churn-analytics"
-                                target="_blank" rel="noopener noreferrer" class="project__github">
-                                <i class='bx bxl-github' aria-hidden="true"></i>
-                                <span>View on GitHub</span>
-                            </a>
-                        </div>
+                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/telecom-churn-analytics"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bxl-github' aria-hidden="true"></i>
+                            <span>View on GitHub</span>
+                        </a>
                     </div>
                 </article>
 
@@ -1080,6 +1080,7 @@
             primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/telecom-churn-analytics/',
             primaryActionIcon: 'bx bx-link-external',
             primaryActionLabel: 'Open live dashboard',
+            primaryActionOnTop: true,
             bodyHtml: `
                 <div class="project-page__grid">
                     <section class="project-page__section project-page__section--wide">
@@ -2295,6 +2296,7 @@
             <article class="project-page">
                 <div class="project-page__hero">
                     <div class="project-page__hero-card">
+                        ${project.primaryActionOnTop ? `<div class="project-page__live">${renderProjectPrimaryAction(project)}</div>` : ''}
                         <p class="project-page__eyebrow">${project.eyebrow}</p>
                         <h2 class="project-page__title" id="projectModalHeading">${project.title}</h2>
                         <p class="project-page__intro">${project.intro}</p>
@@ -2306,7 +2308,7 @@
                 </div>
                 ${renderProjectBody(project)}
                 ${renderProjectPdfViewer(project)}
-                ${renderProjectPrimaryAction(project)}
+                ${project.primaryActionOnTop ? '' : renderProjectPrimaryAction(project)}
             </article>
         `;
 
@@ -2613,10 +2615,25 @@
         box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
     }
 
-    .project__links {
+    .project__live {
+        position: relative;
+        z-index: 3;
+        padding: 1.25rem 1.25rem 0;
+    }
+
+    .project__live .project__github {
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
+        justify-content: center;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+
+    .project-page__live {
+        margin-bottom: 1rem;
+    }
+
+    .project-page .project-page__live .project-page__github {
+        margin-top: 0;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
     }
 
     .project__github--placeholder {
