@@ -445,8 +445,15 @@
                 <article class="project__item">
                     <button type="button" class="project__card-trigger" data-project="aiAnalyst"
                         aria-label="Open Personal AI Data Analyst"></button>
+                    <div class="project__live">
+                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/Personal-AI-Data-Analyst/"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bx-link-external' aria-hidden="true"></i>
+                            <span>Live app</span>
+                        </a>
+                    </div>
                     <div class="project__media">
-                        <img src="assets/img/AI.JPG" alt="Preview image for Personal AI Data Analyst project"
+                        <img src="assets/img/ai-analyst.jpg" alt="Preview image for Personal AI Data Analyst project"
                             class="project__img">
                     </div>
                     <div class="project__content">
@@ -911,10 +918,16 @@
         aiAnalyst: {
             eyebrow: 'DA/AI Project',
             title: 'Welcome to Personal AI Data Analyst',
-            image: 'assets/img/bg3.png',
+            image: 'assets/img/ai-analyst.jpg',
+            imageContain: true,
+            imageBackground: '#21165C',
             imageAlt: 'Personal AI Data Analyst project',
             intro: 'Personal AI Data Analyst is a Streamlit application that combines AI with real Python execution so users can analyze messy CSV, Excel, and JSON files without depending on unreliable direct LLM calculations.',
             tags: ['Python', 'Streamlit', 'pandas', 'Ollama'],
+            primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/Personal-AI-Data-Analyst/',
+            primaryActionIcon: 'bx bx-link-external',
+            primaryActionLabel: 'Open live app',
+            primaryActionOnTop: true,
             github: '',
             pdf: 'assets/files/AI.pdf',
             pdfInHero: true,
