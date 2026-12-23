@@ -438,279 +438,310 @@
         <!--===== PROJECTS =====-->
         <section class="projects section" id="projects">
             <h2 class="section-title">Projects</h2>
-            <p class="projects__intro">Click any project card to open a full research-style detail view. Use the
-                GitHub button to go straight to the repository when a link is available.</p>
-            <div class="projects__container bd-grid">
-                <!-- Newest project -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="askYourData"
-                        aria-label="Open Ask Your Data"></button>
-                    <div class="project__live">
-                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/ask-your-data/"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bx-link-external' aria-hidden="true"></i>
-                            <span>Live app</span>
-                        </a>
-                    </div>
-                    <div class="project__media">
-                        <img src="assets/img/ask-your-data.jpg" alt="Preview image for Ask Your Data project"
-                            class="project__img">
-                    </div>
-                    <div class="project__content">
-                        <p class="project__tag">DA/AI Project | Text-to-SQL</p>
-                        <h3 class="project__title">Ask Your Data</h3>
-                        <p class="project__description">Ask a business question in plain English and get an answer, a
-                            chart and the SQL behind it. Every AI query is safety-checked before it runs, and accuracy
-                            is measured.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/ask-your-data"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </article>
+            <p class="projects__intro">Choose a category, or click any card to open the full project page.</p>
 
-                <!-- Project 1 -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="aiAnalyst"
-                        aria-label="Open Personal AI Data Analyst"></button>
-                    <div class="project__live">
-                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/Personal-AI-Data-Analyst/"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bx-link-external' aria-hidden="true"></i>
-                            <span>Live app</span>
-                        </a>
-                    </div>
-                    <div class="project__media">
-                        <img src="assets/img/ai-analyst.jpg" alt="Preview image for Personal AI Data Analyst project"
-                            class="project__img">
-                    </div>
-                    <div class="project__content">
-                        <p class="project__tag">DA/AI Project | Python + Streamlit</p>
-                        <h3 class="project__title">Personal AI Data Analyst</h3>
-                        <p class="project__description">AI-assisted data analysis app that turns prompts into trusted
-                            Python execution on real CSV, Excel, and JSON datasets instead of relying on direct LLM
-                            answers.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/Personal-AI-Data-Analyst"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </article>
+            <div class="pj-filter" role="group" aria-label="Filter projects by category">
+                <button type="button" class="pj-filter__btn is-active" data-filter="all" aria-pressed="true">All <span>9</span></button>
+                <button type="button" class="pj-filter__btn pj--ai" data-filter="ai" aria-pressed="false"><i class='bx bx-bot' aria-hidden="true"></i>AI Apps <span>2</span></button>
+                <button type="button" class="pj-filter__btn pj--customer" data-filter="customer" aria-pressed="false"><i class='bx bx-user-check' aria-hidden="true"></i>Customer Analytics <span>3</span></button>
+                <button type="button" class="pj-filter__btn pj--bi" data-filter="bi" aria-pressed="false"><i class='bx bx-bar-chart-alt-2' aria-hidden="true"></i>BI Dashboards <span>2</span></button>
+                <button type="button" class="pj-filter__btn pj--research" data-filter="research" aria-pressed="false"><i class='bx bx-code-alt' aria-hidden="true"></i>Research &amp; Software <span>2</span></button>
+            </div>
 
-                <!-- Project 2 -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="telecom"
-                        aria-label="Open Telecom Customer Churn Prediction and Profit Optimization"></button>
-                    <div class="project__live">
-                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/telecom-churn-analytics/"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bx-link-external' aria-hidden="true"></i>
-                            <span>Live dashboard</span>
-                        </a>
+            <!-- Category: AI Apps -->
+            <div class="pj-group pj--ai" data-group="ai">
+                <div class="pj-group__head">
+                    <span class="pj-group__icon"><i class='bx bx-bot' aria-hidden="true"></i></span>
+                    <div>
+                        <h3 class="pj-group__title">AI Apps</h3>
+                        <p class="pj-group__text">Tools that let people ask questions about their data.</p>
                     </div>
-                    <div class="project__media">
-                        <img src="assets/img/telecom-dashboard.jpg"
-                            alt="Preview image for Telecom Customer Churn Prediction and Profit Optimization"
-                            class="project__img">
-                    </div>
-                    <div class="project__content">
-                        <p class="project__tag">Machine Learning | Retention Analytics</p>
-                        <h3 class="project__title">Telecom Customer Churn Prediction &amp; Profit Optimization</h3>
-                        <p class="project__description">End-to-end churn analytics project using Python, SQL, and Power
-                            BI to identify high-risk customers and guide profit-based retention actions.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/telecom-churn-analytics"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </article>
+                </div>
+                <div class="pj-grid pj-grid--2">
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="askYourData"
+                            aria-label="Open Ask Your Data"></button>
+                        <div class="project__media">
+                            <img src="assets/img/ask-your-data.jpg" alt="Preview image for Ask Your Data project"
+                                class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">DA/AI Project | Text-to-SQL</p>
+                            <h3 class="project__title">Ask Your Data</h3>
+                            <p class="project__description">Ask a business question in plain English and get an answer, a
+                                chart and the SQL behind it. Every AI query is safety-checked before it runs, and accuracy
+                                is measured.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/ask-your-data/"
+                                target="_blank" rel="noopener noreferrer" class="project__github project__github--live">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live app</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/ask-your-data"
+                                target="_blank" rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
 
-                <!-- Project 3 -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="upsell"
-                        aria-label="Open Revenue-Focused Customer Upsell Analytics"></button>
-                    <div class="project__live">
-                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/Revenue-Focused-Customer-Upsell-Analytics/"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bx-link-external' aria-hidden="true"></i>
-                            <span>Live dashboard</span>
-                        </a>
-                    </div>
-                    <div class="project__media">
-                        <img src="assets/img/upsell-dashboard.jpg"
-                            alt="Preview image for Revenue-Focused Customer Upsell Analytics" class="project__img">
-                    </div>
-                    <div class="project__content">
-                        <p class="project__tag">Customer Analytics | Revenue Strategy</p>
-                        <h3 class="project__title">Revenue-Focused Customer Upsell Analytics</h3>
-                        <p class="project__description">Revenue-focused telecom analytics project that ranks customers
-                            for upsell and picks the best add-on for each one, using Python, SQL, and Power BI.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/Revenue-Focused-Customer-Upsell-Analytics"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </article>
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="aiAnalyst"
+                            aria-label="Open Personal AI Data Analyst"></button>
+                        <div class="project__media">
+                            <img src="assets/img/ai-analyst.jpg" alt="Preview image for Personal AI Data Analyst project"
+                                class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">DA/AI Project | Python + Streamlit</p>
+                            <h3 class="project__title">Personal AI Data Analyst</h3>
+                            <p class="project__description">AI-assisted data analysis app that turns prompts into trusted
+                                Python execution on real CSV, Excel, and JSON datasets instead of relying on direct LLM
+                                answers.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/Personal-AI-Data-Analyst/"
+                                target="_blank" rel="noopener noreferrer" class="project__github project__github--live">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live app</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/Personal-AI-Data-Analyst"
+                                target="_blank" rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
 
-                <!-- Project 4 -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="saas"
-                        aria-label="Open SaaS Upsell Analytics Project"></button>
-                    <div class="project__live">
-                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/-SaaS-User-Analytics-Upsell-Strategy/"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bx-link-external' aria-hidden="true"></i>
-                            <span>Live dashboard</span>
-                        </a>
+            <!-- Category: Customer Analytics -->
+            <div class="pj-group pj--customer" data-group="customer">
+                <div class="pj-group__head">
+                    <span class="pj-group__icon"><i class='bx bx-user-check' aria-hidden="true"></i></span>
+                    <div>
+                        <h3 class="pj-group__title">Customer Analytics</h3>
+                        <p class="pj-group__text">Churn, upsell and segmentation with Python, SQL and Power BI.</p>
                     </div>
-                    <div class="project__media">
-                        <img src="assets/img/saas-dashboard.jpg" alt="Preview image for SaaS Upsell Analytics Project"
-                            class="project__img">
-                    </div>
-                    <div class="project__content">
-                        <p class="project__tag">SaaS Analytics | User Segmentation</p>
-                        <h3 class="project__title">SaaS Upsell Analytics Project</h3>
-                        <p class="project__description">Behavior and revenue analysis for SaaS users, combining SQL,
-                            machine learning, and Power BI to uncover upgrade opportunities. Uses simulated data.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/-SaaS-User-Analytics-Upsell-Strategy"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </article>
+                </div>
+                <div class="pj-grid pj-grid--3">
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="telecom"
+                            aria-label="Open Telecom Customer Churn Prediction and Profit Optimization"></button>
+                        <div class="project__media">
+                            <img src="assets/img/telecom-dashboard.jpg"
+                                alt="Preview image for Telecom Customer Churn Prediction and Profit Optimization"
+                                class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">Machine Learning | Retention Analytics</p>
+                            <h3 class="project__title">Telecom Customer Churn Prediction &amp; Profit Optimization</h3>
+                            <p class="project__description">End-to-end churn analytics project using Python, SQL, and Power
+                                BI to identify high-risk customers and guide profit-based retention actions.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/telecom-churn-analytics/"
+                                target="_blank" rel="noopener noreferrer" class="project__github project__github--live">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live dashboard</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/telecom-churn-analytics"
+                                target="_blank" rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
 
-                <!-- Project 5 -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="airquality"
-                        aria-label="Open US Air Quality Index"></button>
-                    <div class="project__live">
-                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/AirQualityIndexUsa/"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bx-link-external' aria-hidden="true"></i>
-                            <span>Live dashboard</span>
-                        </a>
-                    </div>
-                    <div class="project__media">
-                        <img src="assets/img/aqi-dashboard.jpg" alt="Preview image for US Air Quality Index project"
-                            class="project__img">
-                    </div>
-                    <div class="project__content">
-                        <p class="project__tag">Environmental Analytics | Time-Series Study</p>
-                        <h3 class="project__title">US Air Quality Index</h3>
-                        <p class="project__description">Multi-decade air quality analysis across the United States with
-                            trend comparison, visualization, and regional insight.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/AirQualityIndexUsa" target="_blank"
-                            rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </article>
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="upsell"
+                            aria-label="Open Revenue-Focused Customer Upsell Analytics"></button>
+                        <div class="project__media">
+                            <img src="assets/img/upsell-dashboard.jpg"
+                                alt="Preview image for Revenue-Focused Customer Upsell Analytics" class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">Customer Analytics | Revenue Strategy</p>
+                            <h3 class="project__title">Revenue-Focused Customer Upsell Analytics</h3>
+                            <p class="project__description">Revenue-focused telecom analytics project that ranks customers
+                                for upsell and picks the best add-on for each one, using Python, SQL, and Power BI.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/Revenue-Focused-Customer-Upsell-Analytics/"
+                                target="_blank" rel="noopener noreferrer" class="project__github project__github--live">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live dashboard</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/Revenue-Focused-Customer-Upsell-Analytics"
+                                target="_blank" rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
 
-                <!-- Project 6 -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="adidas"
-                        aria-label="Open Adidas Sales Analysis Dashboard"></button>
-                    <div class="project__live">
-                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/Adidas-Sales/"
-                            target="_blank" rel="noopener noreferrer" class="project__github">
-                            <i class='bx bx-link-external' aria-hidden="true"></i>
-                            <span>Live dashboard</span>
-                        </a>
-                    </div>
-                    <div class="project__media">
-                        <img src="assets/img/adidas-dashboard.jpg" alt="Preview image for Adidas Sales Analysis Dashboard"
-                            class="project__img">
-                    </div>
-                    <div class="project__content">
-                        <p class="project__tag">Power BI Dashboard | Sales Intelligence</p>
-                        <h3 class="project__title">Adidas Sales Analysis Dashboard</h3>
-                        <p class="project__description">Interactive dashboard project highlighting revenue, sales
-                            trends, retailer performance, and regional business insights.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/Adidas-Sales" target="_blank"
-                            rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </article>
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="saas"
+                            aria-label="Open SaaS Upsell Analytics Project"></button>
+                        <div class="project__media">
+                            <img src="assets/img/saas-dashboard.jpg" alt="Preview image for SaaS Upsell Analytics Project"
+                                class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">SaaS Analytics | User Segmentation</p>
+                            <h3 class="project__title">SaaS Upsell Analytics Project</h3>
+                            <p class="project__description">Behavior and revenue analysis for SaaS users, combining SQL,
+                                machine learning, and Power BI to uncover upgrade opportunities. Uses simulated data.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/-SaaS-User-Analytics-Upsell-Strategy/"
+                                target="_blank" rel="noopener noreferrer" class="project__github project__github--live">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live dashboard</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/-SaaS-User-Analytics-Upsell-Strategy"
+                                target="_blank" rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
 
-                <!-- Project 7 -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="flood"
-                        aria-label="Open Flood Destruction Assessment project"></button>
-                    <div class="project__media">
-                        <img src="assets/img/fyp.PNG"
-                            alt="Preview image for Flood Destruction Assessment project" class="project__img">
+            <!-- Category: BI Dashboards -->
+            <div class="pj-group pj--bi" data-group="bi">
+                <div class="pj-group__head">
+                    <span class="pj-group__icon"><i class='bx bx-bar-chart-alt-2' aria-hidden="true"></i></span>
+                    <div>
+                        <h3 class="pj-group__title">BI Dashboards</h3>
+                        <p class="pj-group__text">Interactive dashboards for trends, sales and regions.</p>
                     </div>
-                    <div class="project__content">
-                        <p class="project__tag">Remote Sensing | Research Project</p>
-                        <h3 class="project__title">Flood Destruction Assessment in Larkana, Sukkur and Shikarpur</h3>
-                        <p class="project__description">Remote sensing research project using Landsat, Sentinel, Google
-                            Earth Engine, and .NET Blazor for flood impact analysis.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/FloodAssessment" target="_blank"
-                            rel="noopener noreferrer" class="project__github">
-                            <i class='bx bxl-github' aria-hidden="true"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </article>
+                </div>
+                <div class="pj-grid pj-grid--2">
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="airquality"
+                            aria-label="Open US Air Quality Index"></button>
+                        <div class="project__media">
+                            <img src="assets/img/aqi-dashboard.jpg" alt="Preview image for US Air Quality Index project"
+                                class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">Environmental Analytics | Time-Series Study</p>
+                            <h3 class="project__title">US Air Quality Index</h3>
+                            <p class="project__description">Multi-decade air quality analysis across the United States with
+                                trend comparison, visualization, and regional insight.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/AirQualityIndexUsa/"
+                                target="_blank" rel="noopener noreferrer" class="project__github project__github--live">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live dashboard</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/AirQualityIndexUsa" target="_blank"
+                                rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
 
-                <!-- Project 8 -->
-                <article class="project__item">
-                    <button type="button" class="project__card-trigger" data-project="nestfind"
-                        aria-label="Open NestFind Hostel Management System"></button>
-                    <div class="project__media">
-                        <video class="project__img" autoplay muted loop playsinline preload="metadata"
-                            aria-label="Preview video for NestFind Hostel Management System">
-                            <source src="assets/files/NestFind.mp4" type="video/mp4">
-                        </video>
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="adidas"
+                            aria-label="Open Adidas Sales Analysis Dashboard"></button>
+                        <div class="project__media">
+                            <img src="assets/img/adidas-dashboard.jpg" alt="Preview image for Adidas Sales Analysis Dashboard"
+                                class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">Power BI Dashboard | Sales Intelligence</p>
+                            <h3 class="project__title">Adidas Sales Analysis Dashboard</h3>
+                            <p class="project__description">Interactive dashboard project highlighting revenue, sales
+                                trends, retailer performance, and regional business insights.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/Adidas-Sales/"
+                                target="_blank" rel="noopener noreferrer" class="project__github project__github--live">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live dashboard</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/Adidas-Sales" target="_blank"
+                                rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Category: Research &amp; Software -->
+            <div class="pj-group pj--research" data-group="research">
+                <div class="pj-group__head">
+                    <span class="pj-group__icon"><i class='bx bx-code-alt' aria-hidden="true"></i></span>
+                    <div>
+                        <h3 class="pj-group__title">Research &amp; Software</h3>
+                        <p class="pj-group__text">University research and desktop software.</p>
                     </div>
-                    <div class="project__content">
-                        <p class="project__tag">Semester Project | C++ / Qt Desktop App</p>
-                        <h3 class="project__title">NestFind / Hostel Management System</h3>
-                        <p class="project__description">Desktop hostel finder built with C++ and Qt to help students
-                            explore Islamabad hostel options by budget, area, and hostel type, then review details
-                            and submit booking interest.</p>
-                    </div>
-                    <div class="project__footer">
-                        <span class="project__card-note">Click the card to open the full project page.</span>
-                        <a href="assets/files/NestFind.mp4" target="_blank" rel="noopener noreferrer"
-                            class="project__github">
-                            <i class='bx bx-play-circle' aria-hidden="true"></i>
-                            <span>Watch Demo</span>
-                        </a>
-                    </div>
-                </article>
+                </div>
+                <div class="pj-grid pj-grid--2">
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="flood"
+                            aria-label="Open Flood Destruction Assessment project"></button>
+                        <div class="project__media">
+                            <img src="assets/img/fyp.PNG"
+                                alt="Preview image for Flood Destruction Assessment project" class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">Remote Sensing | Research Project</p>
+                            <h3 class="project__title">Flood Destruction Assessment in Larkana, Sukkur and Shikarpur</h3>
+                            <p class="project__description">Remote sensing research project using Landsat, Sentinel, Google
+                                Earth Engine, and .NET Blazor for flood impact analysis.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/FloodAssessment" target="_blank"
+                                rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="nestfind"
+                            aria-label="Open NestFind Hostel Management System"></button>
+                        <div class="project__media">
+                            <video class="project__img" autoplay muted loop playsinline preload="metadata"
+                                aria-label="Preview video for NestFind Hostel Management System">
+                                <source src="assets/files/NestFind.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">Semester Project | C++ / Qt Desktop App</p>
+                            <h3 class="project__title">NestFind / Hostel Management System</h3>
+                            <p class="project__description">Desktop hostel finder built with C++ and Qt to help students
+                                explore Islamabad hostel options by budget, area, and hostel type, then review details
+                                and submit booking interest.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="assets/files/NestFind.mp4" target="_blank" rel="noopener noreferrer"
+                                class="project__github">
+                                <i class='bx bx-play-circle' aria-hidden="true"></i>
+                                <span>Watch Demo</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -2265,6 +2296,31 @@
             ]
         }
     };
+
+    // Show the first tools of each project on its card. They come from projectDetails above.
+    document.querySelectorAll('.project__card-trigger').forEach(trigger => {
+        const chips = trigger.closest('.project__item').querySelector('.project__chips');
+        const project = projectDetails[trigger.dataset.project];
+        if (!chips || !project) return;
+        project.tags.slice(0, 4).forEach(tag => {
+            const chip = document.createElement('span');
+            chip.textContent = tag;
+            chips.append(chip);
+        });
+    });
+
+    // Category buttons: show one group of projects, or all of them
+    const projectFilters = document.querySelectorAll('.pj-filter__btn');
+    projectFilters.forEach(button => button.addEventListener('click', () => {
+        projectFilters.forEach(other => {
+            const isActive = other === button;
+            other.classList.toggle('is-active', isActive);
+            other.setAttribute('aria-pressed', String(isActive));
+        });
+        document.querySelectorAll('.pj-group').forEach(group => {
+            group.hidden = button.dataset.filter !== 'all' && group.dataset.group !== button.dataset.filter;
+        });
+    }));
 
     // Project modal interaction
     const projectModal = document.getElementById('projectModal');
