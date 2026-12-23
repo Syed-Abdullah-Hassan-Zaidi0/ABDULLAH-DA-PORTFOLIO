@@ -697,20 +697,21 @@
                 <div class="pj-grid pj-grid--2">
                     <article class="project__item">
                         <button type="button" class="project__card-trigger" data-project="flood"
-                            aria-label="Open Flood Destruction Assessment project"></button>
+                            aria-label="Open Floodscape"></button>
                         <div class="project__media">
-                            <img src="assets/img/fyp.PNG"
-                                alt="Preview image for Flood Destruction Assessment project" class="project__img">
+                            <img src="assets/img/floodscape-home.jpg" alt="Preview image for Floodscape project"
+                                class="project__img">
                         </div>
                         <div class="project__content">
-                            <p class="project__tag">Remote Sensing | Research Project</p>
-                            <h3 class="project__title">Flood Destruction Assessment in Larkana, Sukkur and Shikarpur</h3>
-                            <p class="project__description">Remote sensing research project using Landsat, Sentinel, Google
-                                Earth Engine, and .NET Blazor for flood impact analysis.</p>
+                            <p class="project__tag">Final Year Project | Satellite Data</p>
+                            <h3 class="project__title">Floodscape: Flood Maps of Sindh</h3>
+                            <p class="project__description">Compares satellite radar images from before and after a flood
+                                in Larkana, Sukkur and Shikarpur, maps the flooded land, and estimates the people and
+                                cropland inside it.</p>
                             <div class="project__chips"></div>
                         </div>
                         <div class="project__footer">
-                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/FloodAssessment" target="_blank"
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/FloodScape" target="_blank"
                                 rel="noopener noreferrer" class="project__github">
                                 <i class='bx bxl-github' aria-hidden="true"></i>
                                 <span>GitHub</span>
@@ -2263,39 +2264,136 @@
             `
         },
         flood: {
-            eyebrow: 'Final Year Research Project',
-            title: 'Welcome to Flood Destruction Assessment in Larkana, Sukkur and Shikarpur',
-            image: 'assets/img/fyp.PNG',
-            imageAlt: 'Flood Destruction Assessment project',
-            intro: 'This final year project assesses flood destruction in parts of Sindh, Pakistan using satellite data, remote sensing workflows, and a web application for result presentation.',
-            tags: ['Remote Sensing', 'Google Earth Engine', '.NET Blazor', 'GIS'],
-            github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/FloodAssessment',
-            sections: [
-                {
-                    heading: 'Abstract',
-                    body: 'Developed a flood damage assessment workflow using Landsat-8, Sentinel-1, Sentinel-2, and web-based visualization to study disaster impact.'
-                },
-                {
-                    heading: 'Research Scope',
-                    list: [
-                        'Assess flood impact on land cover and affected regions.',
-                        'Use satellite imagery for pre-flood and post-flood comparison.',
-                        'Present results in a more accessible application interface.'
-                    ]
-                },
-                {
-                    heading: 'Methodology',
-                    list: [
-                        'Processed imagery and spatial information through Google Earth Engine.',
-                        'Used remote sensing data to assess flood destruction.',
-                        'Presented findings through HTML, CSS, C#, Blazor .NET, and SQL.'
-                    ]
-                },
-                {
-                    heading: 'Outcome',
-                    body: 'The project demonstrates how remote sensing and web visualization can work together to support disaster assessment and communication.'
-                }
-            ]
+            eyebrow: 'Final Year Project',
+            title: 'Welcome to Floodscape',
+            image: 'assets/img/floodscape-compare.jpg',
+            imageContain: true,
+            imageBackground: '#14225C',
+            imageAlt: 'Floodscape map of Shikarpur before and after the 2022 flood, side by side',
+            intro: 'Floodscape shows where flood water went in Larkana, Sukkur and Shikarpur in Sindh, Pakistan. It compares satellite radar images from before and after a flood, maps the newly flooded land, and estimates the people, cropland and built-up land inside it.',
+            tags: ['Remote Sensing', 'Sentinel-1 Radar', '.NET Blazor', 'SQL Server', 'GIS', 'Leaflet'],
+            github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/FloodScape',
+            bodyHtml: `
+                <div class="project-page__grid">
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>Project Overview</h3>
+                        <p>Clouds cover the land during a flood, so normal satellite photos often cannot show the water. Radar sees through clouds and works at night. Floodscape uses free Sentinel-1 radar images to measure a flood, and shows the result as a map that anyone can read. It is a team final year project for BS Information Technology at Air University.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>2022 Flood in the Three Districts</h3>
+                        <div class="project-page__kpis">
+                            <div class="project-page__kpi">
+                                <span>Flooded Land</span>
+                                <strong>164,074 ha</strong>
+                            </div>
+                            <div class="project-page__kpi">
+                                <span>People Potentially Exposed</span>
+                                <strong>About 744,000</strong>
+                            </div>
+                            <div class="project-page__kpi">
+                                <span>Cropland Potentially Exposed</span>
+                                <strong>123,082 ha</strong>
+                            </div>
+                        </div>
+                        <p class="project-page__note">These are satellite estimates. They have not been checked against ground surveys.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide" style="min-width: 0;">
+                        <h3>Results by District</h3>
+                        <div style="overflow-x: auto; max-width: 100%;" tabindex="0" role="region" aria-label="Results by district">
+                            <table style="width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums;">
+                                    <tr><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: left;">District</th><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: left;">Flood season</th><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">Flooded land</th><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">Share of district</th><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">People exposed</th><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">Cropland exposed</th></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">Larkana</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">2022</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">43,457 ha</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">22.8%</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">254,000</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">33,948 ha</td></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">Sukkur</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">2022</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">49,889 ha</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">9.7%</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">187,000</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">36,676 ha</td></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">Shikarpur</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">2022</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">70,728 ha</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">27.1%</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">303,000</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">52,458 ha</td></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">Larkana</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">2025</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">5,360 ha</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">2.8%</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">14,000</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">3,356 ha</td></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">Sukkur</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">2025</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">17,047 ha</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">3.3%</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">70,000</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">12,535 ha</td></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">Shikarpur</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap;">2025</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">7,592 ha</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">2.9%</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">25,000</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">4,581 ha</td></tr>
+                            </table>
+                        </div>
+                        <p class="project-page__note">Exposed means inside the flooded area, not confirmed damage. Each analysis compares May of the same year with the flood season: 25 August to 12 September in 2022, and 25 August to 20 September in 2025. As a dry-season check, Larkana from 29 November to 23 December 2026 shows only 12 ha.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>How It Works</h3>
+                        <ol class="project-page__steps">
+                            <li>
+                                <strong>Choose matching images</strong>
+                                <p>Both periods use Sentinel-1 images from the same satellite track, so the viewing angle is identical.</p>
+                            </li>
+                            <li>
+                                <strong>Reduce the noise</strong>
+                                <p>The images of each period are averaged at 60 m, and a 3x3 median filter removes speckle.</p>
+                            </li>
+                            <li>
+                                <strong>Find the new water</strong>
+                                <p>Smooth water reflects radar away and looks dark. A pixel counts as flooded when its VV signal fell by at least 3 dB and is now below -14 dB.</p>
+                            </li>
+                            <li>
+                                <strong>Remove false water</strong>
+                                <p>Permanent water, slopes above 5 degrees, and groups of fewer than 8 connected pixels are left out.</p>
+                            </li>
+                            <li>
+                                <strong>Estimate who and what is inside</strong>
+                                <p>The flood map is laid over population, cropland and built-up land data.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>Inside the App</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem;">
+                            <figure style="margin: 0;">
+                                <img src="assets/img/floodscape-sukkur.jpg" alt="Flood map of Sukkur in the 2025 season with layers and exposure figures" loading="lazy" style="width: 100%; height: auto; border-radius: .75rem; display: block;">
+                                <figcaption class="project-page__note">Sukkur in the 2025 season: flood map, layers and exposure.</figcaption>
+                            </figure>
+                            <figure style="margin: 0;">
+                                <img src="assets/img/floodscape-model.jpg" alt="3D model of a river flooding farmland and villages" loading="lazy" style="width: 100%; height: auto; border-radius: .75rem; display: block;">
+                                <figcaption class="project-page__note">Interactive 3D model that explains how a flood takes the land.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Main Features</h3>
+                        <ul>
+                            <li><strong>Flood map:</strong> your own dates, detection settings, and swipe or side-by-side comparison.</li>
+                            <li><strong>PDF report:</strong> maps, figures, images used, method and limitations.</li>
+                            <li><strong>Saved analyses:</strong> a separate history for each city.</li>
+                            <li><strong>Flood information:</strong> floods in Pakistan since 1950, and a comparison of 2010 and 2022.</li>
+                            <li><strong>Safety guide:</strong> water depth, emergency kit and emergency numbers.</li>
+                        </ul>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Technologies Used</h3>
+                        <ul>
+                            <li><strong>.NET 10 and Blazor Server:</strong> the website and the flood analysis in C#.</li>
+                            <li><strong>SQL Server Express:</strong> saved analyses and site data.</li>
+                            <li><strong>Leaflet and three.js:</strong> the maps and the 3D model.</li>
+                            <li><strong>Microsoft Planetary Computer:</strong> free access to the Sentinel-1 images.</li>
+                            <li><strong>JRC, Copernicus DEM, ESA WorldCover, WorldPop:</strong> water, slope, land cover and population data.</li>
+                        </ul>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Limitations</h3>
+                        <ul>
+                            <li>Radar often misses water between buildings and under dense crops.</li>
+                            <li>Irrigated or newly planted rice fields can look like flood water.</li>
+                            <li>Satellites pass every few days, so the highest water level may be missed.</li>
+                            <li>Water depth, building damage and financial loss are not measured.</li>
+                        </ul>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Team</h3>
+                        <p>Syed Abdullah Hassan Zaidi, Sabahat Shah and Ahmed Hassan.</p>
+                        <p class="project-page__note">Contains modified Copernicus Sentinel data. Map data © OpenStreetMap contributors.</p>
+                    </section>
+                </div>
+            `
         }
     };
 
