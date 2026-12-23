@@ -494,7 +494,8 @@ html .about__stat strong span { display: inline; margin: 0; font-size: inherit; 
 .pj--ai { --c: var(--p-accent-3); }
 .pj--customer { --c: var(--p-accent); }
 .pj--bi { --c: var(--p-warn); }
-.pj--research { --c: var(--p-good); }
+.pj--fyp { --c: var(--p-accent-2); }
+.pj--software { --c: var(--p-good); }
 
 html .projects .projects__intro { margin: -1rem auto 1.5rem; padding: 0 1rem; color: var(--p-muted); }
 
@@ -541,6 +542,13 @@ html .projects .project__footer { justify-content: flex-start; flex-direction: r
 html .projects .project__github { margin: 0; padding: .55rem .95rem; font-size: .86rem; white-space: nowrap; background: transparent; color: var(--p-heading); border: 1px solid var(--p-border); }
 html .projects .project__github:hover { border-color: var(--c); box-shadow: none; }
 html .projects .project__github--live { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: transparent; color: #ffffff; }
+
+/* A category with one project: a wide card, picture on the left */
+@media (min-width: 681px) {
+  html .projects .pj-grid--1 .project__item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  html .projects .pj-grid--1 .project__media { grid-row: 1 / 3; border-bottom: 0; border-right: 1px solid var(--p-border); }
+  html .projects .pj-grid--1 .project__img { width: 100%; height: 100%; object-fit: cover; }
+}
 
 /* On phones the line under a heading was crossing the text */
 @media (max-width: 767px) { html .section-title::after { top: 3rem; } }
