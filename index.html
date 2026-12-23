@@ -441,6 +441,38 @@
             <p class="projects__intro">Click any project card to open a full research-style detail view. Use the
                 GitHub button to go straight to the repository when a link is available.</p>
             <div class="projects__container bd-grid">
+                <!-- Newest project -->
+                <article class="project__item">
+                    <button type="button" class="project__card-trigger" data-project="askYourData"
+                        aria-label="Open Ask Your Data"></button>
+                    <div class="project__live">
+                        <a href="https://syed-abdullah-hassan-zaidi0.github.io/ask-your-data/"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bx-link-external' aria-hidden="true"></i>
+                            <span>Live app</span>
+                        </a>
+                    </div>
+                    <div class="project__media">
+                        <img src="assets/img/ask-your-data.jpg" alt="Preview image for Ask Your Data project"
+                            class="project__img">
+                    </div>
+                    <div class="project__content">
+                        <p class="project__tag">DA/AI Project | Text-to-SQL</p>
+                        <h3 class="project__title">Ask Your Data</h3>
+                        <p class="project__description">Ask a business question in plain English and get an answer, a
+                            chart and the SQL behind it. Every AI query is safety-checked before it runs, and accuracy
+                            is measured.</p>
+                    </div>
+                    <div class="project__footer">
+                        <span class="project__card-note">Click the card to open the full project page.</span>
+                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/ask-your-data"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bxl-github' aria-hidden="true"></i>
+                            <span>View on GitHub</span>
+                        </a>
+                    </div>
+                </article>
+
                 <!-- Project 1 -->
                 <article class="project__item">
                     <button type="button" class="project__card-trigger" data-project="aiAnalyst"
@@ -927,6 +959,95 @@
 
     // Project detail content used by the clickable cards
     const projectDetails = {
+        askYourData: {
+            eyebrow: 'DA/AI Project',
+            title: 'Welcome to Ask Your Data',
+            image: 'assets/img/ask-your-data.jpg',
+            imageContain: true,
+            imageBackground: '#f5faf9',
+            imageAlt: 'Ask Your Data project',
+            intro: 'Ask Your Data is a text-to-SQL app. You type a business question in plain English, an AI writes the SQL, the app checks it and runs it safely, and you get a short answer, a chart, the result table and the SQL.',
+            tags: ['Python', 'SQL', 'Streamlit', 'Google Gemini'],
+            github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/ask-your-data',
+            primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/ask-your-data/',
+            primaryActionIcon: 'bx bx-link-external',
+            primaryActionLabel: 'Open live app',
+            primaryActionOnTop: true,
+            bodyHtml: `
+                <div class="project-page__grid">
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>Project Overview</h3>
+                        <p>Business users have questions, but not everyone can write SQL. This app turns a plain English question into a SQL query on a telecom database of 7,043 customers in 4 tables. Visitors can also upload their own CSV or Excel files.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>Measured Accuracy</h3>
+                        <div class="project-page__kpis">
+                            <div class="project-page__kpi">
+                                <span>Clear Questions</span>
+                                <strong>40 / 40</strong>
+                            </div>
+                            <div class="project-page__kpi">
+                                <span>Vague Questions, First Run</span>
+                                <strong>13 / 15</strong>
+                            </div>
+                            <div class="project-page__kpi">
+                                <span>Vague Questions, Improved</span>
+                                <strong>14 / 15</strong>
+                            </div>
+                        </div>
+                        <p class="project-page__note">Measured on the demo data only, one run per question. The correct answers were confirmed separately with pandas. The vague questions were also used to improve the data dictionary, so new vague questions may score lower.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>How It Works</h3>
+                        <ol class="project-page__steps">
+                            <li>
+                                <strong>The AI writes the SQL</strong>
+                                <p>Gemini gets the question, the table definitions and a data dictionary. If the data cannot answer the question, the app says so.</p>
+                            </li>
+                            <li>
+                                <strong>The SQL is checked</strong>
+                                <p><code class="project-page__formula">sqlglot</code> reads the query and allows exactly one <code class="project-page__formula">SELECT</code>.</p>
+                            </li>
+                            <li>
+                                <strong>The query runs with limits</strong>
+                                <p>The database is read-only, with at most 1,000 rows and 5 seconds. If the SQL fails, the AI gets the error and tries once more.</p>
+                            </li>
+                            <li>
+                                <strong>The answer is checked</strong>
+                                <p>The AI writes a short answer from the returned rows. If it uses a number that is not in the data, the app does not show that answer.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Technologies Used</h3>
+                        <ul>
+                            <li><strong>Python and Streamlit:</strong> the app and its web page.</li>
+                            <li><strong>Google Gemini:</strong> writes the SQL and the short answer.</li>
+                            <li><strong>SQLite and sqlglot:</strong> store the data and check the SQL.</li>
+                            <li><strong>pandas and Plotly:</strong> clean the files and draw the charts.</li>
+                            <li><strong>pytest:</strong> tests the code, including attacks such as DROP and DELETE.</li>
+                        </ul>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>About the Live App</h3>
+                        <p>The live app runs completely in your browser, so the first visit can take a minute. The suggested questions work right away with saved AI replies, and their SQL runs live. To ask your own question, add a free Gemini API key.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>Repository Link</h3>
+                        <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/ask-your-data"
+                            target="_blank" rel="noopener noreferrer" class="project__github">
+                            <i class='bx bxl-github' aria-hidden="true"></i>
+                            <span>View on GitHub</span>
+                        </a>
+                    </section>
+                </div>
+            `
+        },
         aiAnalyst: {
             eyebrow: 'DA/AI Project',
             title: 'Welcome to Personal AI Data Analyst',
