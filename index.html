@@ -443,8 +443,8 @@
             <p class="projects__intro">Choose a category, or click any card to open the full project page.</p>
 
             <div class="pj-filter" role="group" aria-label="Filter projects by category">
-                <button type="button" class="pj-filter__btn is-active" data-filter="all" aria-pressed="true">All <span>9</span></button>
-                <button type="button" class="pj-filter__btn pj--ai" data-filter="ai" aria-pressed="false"><i class='bx bx-bot' aria-hidden="true"></i>AI Apps <span>2</span></button>
+                <button type="button" class="pj-filter__btn is-active" data-filter="all" aria-pressed="true">All <span>10</span></button>
+                <button type="button" class="pj-filter__btn pj--ai" data-filter="ai" aria-pressed="false"><i class='bx bx-bot' aria-hidden="true"></i>AI Apps <span>3</span></button>
                 <button type="button" class="pj-filter__btn pj--customer" data-filter="customer" aria-pressed="false"><i class='bx bx-user-check' aria-hidden="true"></i>Customer Analytics <span>3</span></button>
                 <button type="button" class="pj-filter__btn pj--bi" data-filter="bi" aria-pressed="false"><i class='bx bx-bar-chart-alt-2' aria-hidden="true"></i>BI Dashboards <span>2</span></button>
                 <button type="button" class="pj-filter__btn pj--fyp" data-filter="fyp" aria-pressed="false"><i class='bx bx-water' aria-hidden="true"></i>FYP <span>1</span></button>
@@ -457,10 +457,38 @@
                     <span class="pj-group__icon"><i class='bx bx-bot' aria-hidden="true"></i></span>
                     <div>
                         <h3 class="pj-group__title">AI Apps</h3>
-                        <p class="pj-group__text">Tools that let people ask questions about their data.</p>
+                        <p class="pj-group__text">Tools that let people ask questions about their data and documents.</p>
                     </div>
                 </div>
-                <div class="pj-grid pj-grid--2">
+                <div class="pj-grid pj-grid--3">
+                    <article class="project__item">
+                        <button type="button" class="project__card-trigger" data-project="askYourDocuments"
+                            aria-label="Open Ask Your Documents"></button>
+                        <div class="project__media">
+                            <img src="assets/img/ask-your-documents.jpg" alt="Preview image for Ask Your Documents project"
+                                class="project__img">
+                        </div>
+                        <div class="project__content">
+                            <p class="project__tag">DA/AI Project | RAG</p>
+                            <h3 class="project__title">Ask Your Documents</h3>
+                            <p class="project__description">Ask a question about a PDF and get a short answer with the
+                                document and page. Three search methods were compared on 40 test questions.</p>
+                            <div class="project__chips"></div>
+                        </div>
+                        <div class="project__footer">
+                            <a href="https://syed-abdullah-hassan-zaidi0.github.io/ask-your-documents/"
+                                target="_blank" rel="noopener noreferrer" class="project__github project__github--live">
+                                <i class='bx bx-link-external' aria-hidden="true"></i>
+                                <span>Live app</span>
+                            </a>
+                            <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0/ask-your-documents"
+                                target="_blank" rel="noopener noreferrer" class="project__github">
+                                <i class='bx bxl-github' aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </article>
+
                     <article class="project__item">
                         <button type="button" class="project__card-trigger" data-project="askYourData"
                             aria-label="Open Ask Your Data"></button>
@@ -1006,6 +1034,89 @@
 
     // Project detail content used by the clickable cards
     const projectDetails = {
+        askYourDocuments: {
+            eyebrow: 'DA/AI Project',
+            title: 'Welcome to Ask Your Documents',
+            image: 'assets/img/ask-your-documents-answer.jpg',
+            imageContain: true,
+            imageBackground: '#008080',
+            imageAlt: 'Ask Your Documents answer with its source document and page',
+            intro: 'Ask Your Documents is a RAG app: it finds the right passages in PDF documents, and an AI writes a short answer from those passages only. Every answer shows the document and the page.',
+            tags: ['Python', 'RAG', 'Google Gemini', 'Hybrid Search', 'Streamlit'],
+            github: 'https://github.com/Syed-Abdullah-Hassan-Zaidi0/ask-your-documents',
+            primaryActionHref: 'https://syed-abdullah-hassan-zaidi0.github.io/ask-your-documents/',
+            primaryActionIcon: 'bx bx-link-external',
+            primaryActionLabel: 'Open live app',
+            primaryActionOnTop: true,
+            bodyHtml: `
+                <div class="project-page__grid">
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>Project Overview</h3>
+                        <p>Long reports hold the answer, but finding it takes time. This app answers questions about 9 chapters (191 pages) of the Pakistan Economic Survey: IT and telecom, education and inflation, for three years. Visitors can also upload their own PDF. It is written in plain Python, without LangChain or a vector database.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide" style="min-width: 0;">
+                        <h3>Measured Accuracy</h3>
+                        <div style="overflow-x: auto; max-width: 100%;" tabindex="0" role="region" aria-label="Accuracy of three search methods">
+                            <table style="width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums;">
+                                    <tr><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: left;">Search method</th><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">Pages in top 5</th><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">Correct page first</th><th scope="col" style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">Correct answers</th></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: left;">Meaning search</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">30 / 35</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">24 / 35</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">35 / 40</td></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: left;">Hybrid: meaning + keywords</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">31 / 35</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">24 / 35</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">32 / 40</td></tr>
+                                    <tr><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: left;">Hybrid + reranking</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">34 / 35</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">34 / 35</td><td style="padding: .5rem .75rem; border-bottom: 1px solid rgba(128, 128, 160, .3); white-space: nowrap; text-align: right;">36 / 40</td></tr>
+                            </table>
+                        </div>
+                        <p class="project-page__note">40 questions, one run per method. 5 of them cannot be answered from the documents, so they are left out of the page columns. Reranking clearly helped to find the right page. For complete answers the gain was small and can be chance.</p>
+                    </section>
+
+                    <section class="project-page__section project-page__section--wide">
+                        <h3>How It Works</h3>
+                        <ol class="project-page__steps">
+                            <li>
+                                <strong>Read the PDFs</strong>
+                                <p>Text and tables are read page by page, so the page number is always known. Then the pages are split into 264 passages.</p>
+                            </li>
+                            <li>
+                                <strong>Search in two ways</strong>
+                                <p>Embeddings find passages with a similar meaning. BM25 finds exact names and numbers. Reciprocal Rank Fusion joins both lists.</p>
+                            </li>
+                            <li>
+                                <strong>Pick the best five</strong>
+                                <p>Gemini reads the top 20 passages and picks the 5 that fit the question.</p>
+                            </li>
+                            <li>
+                                <strong>Write the answer</strong>
+                                <p>Gemini answers from these 5 passages only. If the answer is not there, the app says so.</p>
+                            </li>
+                            <li>
+                                <strong>Check the answer</strong>
+                                <p>The code drops statements without a real source, and marks numbers that are not in the source.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Technologies Used</h3>
+                        <ul>
+                            <li><strong>Python and Streamlit:</strong> the app and its web page.</li>
+                            <li><strong>Google Gemini:</strong> embeddings, reranking and answers.</li>
+                            <li><strong>NumPy and BM25:</strong> the two search methods.</li>
+                            <li><strong>pdfplumber:</strong> reads text and tables from PDFs.</li>
+                            <li><strong>pytest:</strong> tests the code, including a PDF that tries to trick the AI.</li>
+                        </ul>
+                    </section>
+
+                    <section class="project-page__section">
+                        <h3>Limits</h3>
+                        <ul>
+                            <li>Scans and values inside charts are not read reliably.</li>
+                            <li>The number check cannot see that a number belongs to another year.</li>
+                            <li>The live app runs in your browser, so the first visit can take a minute.</li>
+                            <li>The suggested questions show saved answers. Your own questions need a free Gemini API key.</li>
+                        </ul>
+                    </section>
+                </div>
+            `
+        },
         askYourData: {
             eyebrow: 'DA/AI Project',
             title: 'Welcome to Ask Your Data',
