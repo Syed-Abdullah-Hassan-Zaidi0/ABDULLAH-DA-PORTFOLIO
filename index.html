@@ -7,6 +7,7 @@
 
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/premium.css">
+    <link rel="stylesheet" href="assets/css/interactive.css">
     <meta name="color-scheme" content="light dark">
     <script>
         (function () {
@@ -61,379 +62,81 @@
 
     <main class="l-main">
         <!--===== HOME =====-->
-        <section class="home bd-grid" id="home">
-            <div class="home__data">
-                <h1 class="home__title">
-                    Hi,<br>
-                    I'm <span class="home__title-color">Syed Abdullah</span><br>
-                    <span class="home__subtitle">Data & Research </span><br>
-                    <span class="home__subtitle"> Analyst </span>
-                    <span class="home__subtitle"> and </span><br>
-                    <span class="home__subtitle"> BI Analyst</span><br>
-                </h1>
-
-                <a href="assets/files/Abdullah.pdf" class="button" download="Syed_Abdullah_CV.docx">Download my CV</a>
+        <section class="hero" id="home">
+            <canvas class="hero__scene" id="scene" aria-hidden="true"></canvas>
+            <div class="hero__text">
+                <p class="hero__hi">Hi, I'm <span>Syed Abdullah</span></p>
+                <h1 class="hero__title">AI Analyst</h1>
+                <p class="hero__intro">I build tools that answer questions about data and documents in plain English. Then I
+                    test how often the answers are right.</p>
+                <p class="hero__more">I started as a data analyst, so SQL, Python and Power BI are still at the base of
+                    everything I make.</p>
+                <div class="hero__buttons">
+                    <a class="button" href="#projects">See my projects</a>
+                    <button class="button button--line" type="button" data-chat="">Ask my assistant</button>
+                </div>
+                <div class="hero__links">
+                    <a class="hero__cv" href="assets/files/Abdullah.pdf" download="Syed_Abdullah_CV.pdf">Download my CV</a>
+                    <a class="hero__icon" href="https://www.linkedin.com/in/syed-abdullah-hassan-zaidi/" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                    <a class="hero__icon" href="https://github.com/Syed-Abdullah-Hassan-Zaidi0" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                    <a class="hero__icon" href="https://wa.me/923107111693" target="_blank" rel="noopener" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+                </div>
             </div>
-
-
-            <div class="home__social">
-                <a href="https://www.linkedin.com/in/syed-abdullah-hassan-zaidi/" class="home__social-icon"><i
-                        class='bx bxl-linkedin'></i></a>
-                <a href="https://github.com/Syed-Abdullah-Hassan-Zaidi0" class="home__social-icon"><i
-                        class='bx bxl-github'></i></a>
-                <a href="https://wa.me/923107111693" class="home__social-icon" target="_blank"><i
-                        class='bx bxl-whatsapp'></i></a>
-            </div>
-
-            <div class="home__img">
-                <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg"
-                    xmlns:xlink="http://www.w3.org/1999/xlink">
-                    <mask id="mask0" mask-type="alpha">
-                        <path
-                            d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-                    </mask>
-                    <g mask="url(#mask0)">
-                        <path
-                            d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
-                        <image class="home__blob-img" x="50" y="60" href="assets/img/b.png" />
-                    </g>
-                </svg>
-            </div>
-        <div class="hero-chip hero-chip--a" aria-hidden="true">
-                <span class="hero-chip__icon" style="background: linear-gradient(135deg, #10b981, #06b6d4)"><i class='bx bx-trending-up'></i></span>
-                <div><strong>~20% recall lift</strong><small>Churn prediction model</small></div>
-            </div>
-            <div class="hero-chip hero-chip--b" aria-hidden="true">
-                <span class="hero-chip__icon" style="background: linear-gradient(135deg, #2563eb, #8b5cf6)"><i class='bx bx-bar-chart-alt-2'></i></span>
-                <div><strong>50K+ records</strong><small>Analyzed & visualized</small></div>
+            <div class="hero__stage" id="stage">
+                <img class="hero__photo" src="assets/img/b.png" alt="Portrait of Syed Abdullah wearing an ajrak shawl" width="461" height="541">
+                <div class="hero__steps" id="hero-steps" role="group" aria-label="Steps of the work">
+                    <button type="button" aria-pressed="true">Data</button>
+                    <button type="button" aria-pressed="false">Groups</button>
+                    <button type="button" aria-pressed="false">Chart</button>
+                    <button type="button" aria-pressed="false">AI model</button>
+                    <button type="button" aria-pressed="false">Answer</button>
+                </div>
+                <p class="hero__hint" id="hero-hint"></p>
             </div>
         </section>
 
         <!--===== ABOUT =====-->
         <section class="about section" id="about">
             <h2 class="section-title">About</h2>
-
-            <div class="about__container bd-grid about__container--professional">
-                <div class="about__content">
-                    <div class="about__topline">
-                        <p class="about__eyebrow">Data Analyst · BI · Aspiring AI Engineer</p>
-                        <span class="live-pill about__status"><span class="live-dot"></span>Open to work</span>
-                    </div>
-                    <h2 class="about__subtitle">Syed Abdullah Hassan Zaidi</h2>
-                    <p class="about__lead">I turn raw data into decisions that move revenue.</p>
-                    <p class="about__text">In my telecom work I improved churn-model recall by <strong>~20%</strong>
-                        across <strong>7,000+ customers</strong>, scored <strong>3,400+ customers</strong> for upsell
-                        priority and delivered Power BI reporting with <strong>10+ KPIs</strong> for management. I work
-                        end to end, from SQL and Python pipelines to stakeholder-ready dashboards, and I'm now building
-                        LLM-powered analytics tools on top of that foundation.</p>
-
-                    <div class="results" id="about-results">
-                        <div class="results__head">
-                            <span class="results__title"><i class='bx bx-pulse'></i>Live results</span>
-                            <span class="results__sub">from my projects</span>
-                        </div>
-                        <div class="results__grid">
-                            <a class="result" href="#projects" style="--c: var(--p-good)">
-                                <span class="result__icon"><i class='bx bx-target-lock'></i></span>
-                                <span class="result__value"><span data-count="20" data-prefix="~" data-suffix="%">0</span></span>
-                                <span class="result__label">Churn recall lift</span>
-                                <span class="result__meta">Telecom churn model · 7,000+ customers</span>
-                                <span class="result__bar"><i style="--w: 82%"></i></span>
-                            </a>
-                            <a class="result" href="#projects" style="--c: var(--p-accent-3)">
-                                <span class="result__icon"><i class='bx bx-user-check'></i></span>
-                                <span class="result__value"><span data-count="3400" data-suffix="+">0</span></span>
-                                <span class="result__label">Customers scored</span>
-                                <span class="result__meta">Upsell priority · High / Medium / Low</span>
-                                <span class="result__bar"><i style="--w: 74%"></i></span>
-                            </a>
-                            <a class="result" href="#projects" style="--c: var(--p-accent-2)">
-                                <span class="result__icon"><i class='bx bx-tachometer'></i></span>
-                                <span class="result__value"><span data-count="10" data-suffix="+">0</span></span>
-                                <span class="result__label">KPIs in Power BI</span>
-                                <span class="result__meta">Management reporting dashboard</span>
-                                <span class="result__bar"><i style="--w: 66%"></i></span>
-                            </a>
-                            <a class="result" href="#projects" style="--c: var(--p-accent)">
-                                <span class="result__icon"><i class='bx bx-data'></i></span>
-                                <span class="result__value"><span data-count="50" data-suffix="K+">0</span></span>
-                                <span class="result__label">Records analyzed</span>
-                                <span class="result__meta">Across telecom, sales, SaaS &amp; research</span>
-                                <span class="result__bar"><i style="--w: 90%"></i></span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="toolkit">
-                        <span>SQL</span><span>Python</span><span>Power BI</span><span>Excel</span><span>Power Query</span><span>scikit-learn</span><span>Streamlit</span><span>Ollama</span>
-                    </div>
-
-                    <div class="now">
-                        <span class="now__label"><i class='bx bx-loader-circle bx-spin'></i>Now</span>
-                        <span class="now__text" id="now-text">Building Personal AI Data Analyst with Streamlit + Ollama</span>
-                    </div>
+            <div class="ab">
+                <div class="ab__me">
+                    <span class="live-pill"><span class="live-dot"></span>Open to work</span>
+                    <p class="ab__lead">I studied Information Technology at Air University in Islamabad. As a data analyst intern
+                        at NeoDocto, I worked with more than 50,000 records in SQL and Excel and tracked 10+ KPIs in Power BI.</p>
+                    <p>Since then I have built churn and upsell models for telecom customers, and three AI apps that answer
+                        questions about data and documents.</p>
+                    <div class="ab__tech" id="about-tech" role="group" aria-label="Technologies"></div>
                 </div>
-
-                <aside class="about__panel">
-                    <div class="about__panel-card">
-                        <div class="about__panel-top">
-                            <p class="about__panel-eyebrow">Professional Snapshot</p>
-                            <span class="about__panel-live"><span class="live-dot"></span>Live</span>
-                        </div>
-                        <h3 class="about__panel-title">Analytics that ends in a decision: churn, upsell, revenue and
-                            KPI reporting.</h3>
-                        <ul class="about__panel-list about__panel-list--checks">
-                            <li><i class='bx bx-check'></i>Predicted churn and tuned models for recall, not just accuracy.</li>
-                            <li><i class='bx bx-check'></i>Ranked customers by upsell value so teams know who to call first.</li>
-                            <li><i class='bx bx-check'></i>Built SQL + Python pipelines that feed Power BI dashboards.</li>
-                        </ul>
-                        <svg class="about__panel-spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
-                            <path class="spark-area" d="M0 52 C30 48 45 44 70 40 S115 42 140 32 S190 26 215 20 S265 14 300 6 L300 60 L0 60 Z"/>
-                            <path class="spark-line" d="M0 52 C30 48 45 44 70 40 S115 42 140 32 S190 26 215 20 S265 14 300 6"/>
-                            <circle class="spark-dot" cx="300" cy="6" r="3.5"/>
-                        </svg>
-                        <div class="about__stats">
-                            <div class="about__stat">
-                                <span>Projects</span>
-                                <strong><span data-count="7" data-suffix="+">0</span></strong>
-                            </div>
-                            <div class="about__stat">
-                                <span>Records</span>
-                                <strong><span data-count="50" data-suffix="K+">0</span></strong>
-                            </div>
-                            <div class="about__stat">
-                                <span>Recall lift</span>
-                                <strong><span data-count="20" data-prefix="~" data-suffix="%">0</span></strong>
-                            </div>
-                        </div>
+                <div>
+                    <div class="ab__head">
+                        <h3 id="about-count" aria-live="polite"></h3>
+                        <p>Choose a technology to see where I used it, or a project to open it.</p>
                     </div>
-
-                    <div class="about__highlights">
-                        <div class="about__highlight">
-                            <span class="about__highlight-label">Core Focus</span>
-                            <strong>Data Analytics, BI, and Telecom Insights</strong>
-                        </div>
-                        <div class="about__highlight">
-                            <span class="about__highlight-label">Key Strengths</span>
-                            <strong>SQL, Python, Power BI, Excel, Reporting</strong>
-                        </div>
-                        <div class="about__highlight">
-                            <span class="about__highlight-label">Work Style</span>
-                            <strong>Analytical, collaborative, and business-oriented</strong>
-                        </div>
-                    </div>
-                </aside>
+                    <div class="ab__projects" id="about-projects"></div>
+                </div>
             </div>
         </section>
-
 
         <!--===== LIVE ANALYTICS =====-->
         <section class="analytics section" id="analytics">
             <h2 class="section-title">Live Analytics</h2>
-            <p class="analytics__intro">A live, animated look at the kind of work I do: data flowing through a pipeline,
-                models scoring customers and dashboards updating in real time.</p>
-
-            <div class="dash" id="dash">
-                <div class="dash__top">
-                    <div class="dash__title">
-                        <span class="dash__logo"><i class='bx bx-line-chart'></i></span>
-                        <div>
-                            <h3>Customer Intelligence Dashboard</h3>
-                            <p>Churn · Upsell · Revenue · Segmentation</p>
-                        </div>
-                    </div>
-                    <div class="dash__meta">
-                        <span class="live-pill"><span class="live-dot"></span>LIVE</span>
-                        <span>Updated <span class="dash__clock" id="dash-clock">--:--:--</span></span>
-                    </div>
-                </div>
-
-                <div class="kpis">
-                    <div class="card kpi" style="--kpi: var(--p-accent)">
-                        <div class="kpi__label"><i class='bx bx-data'></i>Records analyzed</div>
-                        <div class="kpi__value"><span data-count="50000" data-suffix="+">0</span></div>
-                        <div class="kpi__delta">▲ across 7+ projects</div>
-                        <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 28 L20 24 L36 26 L52 18 L68 20 L84 12 L100 10 L118 4"/></svg>
-                    </div>
-                    <div class="card kpi" style="--kpi: var(--p-good)">
-                        <div class="kpi__label"><i class='bx bx-target-lock'></i>Churn recall lift</div>
-                        <div class="kpi__value"><span data-count="20" data-prefix="~" data-suffix="%">0</span></div>
-                        <div class="kpi__delta">▲ class balancing + threshold tuning</div>
-                        <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 26 L18 27 L34 22 L50 23 L66 16 L82 14 L98 8 L118 6"/></svg>
-                    </div>
-                    <div class="card kpi" style="--kpi: var(--p-accent-3)">
-                        <div class="kpi__label"><i class='bx bx-user-check'></i>Customers scored</div>
-                        <div class="kpi__value"><span data-count="3400" data-suffix="+">0</span></div>
-                        <div class="kpi__delta">▲ upsell priority model</div>
-                        <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 22 L18 24 L34 18 L50 20 L66 12 L82 15 L98 9 L118 7"/></svg>
-                    </div>
-                    <div class="card kpi" style="--kpi: var(--p-accent-2)">
-                        <div class="kpi__label"><i class='bx bx-tachometer'></i>KPIs tracked</div>
-                        <div class="kpi__value"><span data-count="10" data-suffix="+">0</span></div>
-                        <div class="kpi__delta">▲ Power BI management reporting</div>
-                        <svg class="kpi__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M2 24 L18 20 L34 22 L50 15 L66 17 L82 10 L98 12 L118 5"/></svg>
-                    </div>
-                </div>
-
-                <div class="dash__grid">
-                    <div class="card">
-                        <div class="card__head">
-                            <h4 class="card__title">Monthly Recurring Revenue</h4>
-                            <div class="legend"><span style="--c: var(--p-accent)">Actual</span><span style="--c: var(--p-accent-2)">Forecast</span></div>
-                        </div>
-                        <svg class="linechart" id="linechart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Live revenue line chart">
-                            <defs>
-                                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0" stop-color="var(--p-accent)" stop-opacity=".28"/>
-                                    <stop offset="1" stop-color="var(--p-accent)" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                            <g class="grid"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="95" x2="600" y2="95"/><line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="205" x2="600" y2="205"/></g>
-                            <path class="area" id="lc-area" d=""/>
-                            <path class="line line--b" id="lc-forecast" d=""/>
-                            <path class="line" id="lc-line" d=""/>
-                            <circle class="pulse-ring" id="lc-ring" r="4" cx="0" cy="0"/>
-                            <circle class="pulse" id="lc-dot" r="4.5" cx="0" cy="0"/>
-                        </svg>
-                    </div>
-                    <div class="card">
-                        <div class="card__head">
-                            <h4 class="card__title">Upsell Priority by Segment</h4>
-                            <span class="card__sub">customers</span>
-                        </div>
-                        <div class="bars" id="bars">
-                            <div class="bars__col"><div class="bars__bar" data-base="62"></div><span class="bars__label">Basic</span></div>
-                            <div class="bars__col"><div class="bars__bar" data-base="78"></div><span class="bars__label">Std</span></div>
-                            <div class="bars__col"><div class="bars__bar" data-base="54"></div><span class="bars__label">Plus</span></div>
-                            <div class="bars__col"><div class="bars__bar" data-base="88"></div><span class="bars__label">Pro</span></div>
-                            <div class="bars__col"><div class="bars__bar" data-base="70"></div><span class="bars__label">Team</span></div>
-                            <div class="bars__col"><div class="bars__bar" data-base="45"></div><span class="bars__label">Ent</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="dash__grid dash__grid--bottom">
-                    <div class="card">
-                        <div class="card__head"><h4 class="card__title">Churn Risk Mix</h4><span class="card__sub">K-Means segments</span></div>
-                        <div class="donut">
-                            <div class="donut__center">
-                                <svg viewBox="0 0 120 120" id="donut">
-                                    <circle class="track" cx="60" cy="60" r="48"/>
-                                    <circle cx="60" cy="60" r="48" style="stroke: var(--p-good)"/>
-                                    <circle cx="60" cy="60" r="48" style="stroke: var(--p-warn)"/>
-                                    <circle cx="60" cy="60" r="48" style="stroke: #ef4444"/>
-                                </svg>
-                                <b id="donut-total"><span>7,043<small>customers</small></span></b>
-                            </div>
-                            <ul class="donut__legend" id="donut-legend">
-                                <li style="--c: var(--p-good)"><i></i>Low risk<em>0%</em></li>
-                                <li style="--c: var(--p-warn)"><i></i>Medium<em>0%</em></li>
-                                <li style="--c: #ef4444"><i></i>High risk<em>0%</em></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card__head"><h4 class="card__title">Model Performance</h4><span class="card__sub">demo values</span></div>
-                        <div class="meter" style="--c1: var(--p-accent); --c2: var(--p-accent-2)">
-                            <div class="meter__row"><span>Recall (churners)</span><b data-meter="0.82">0%</b></div>
-                            <div class="meter__track"><div class="meter__fill"></div></div>
-                        </div>
-                        <div class="meter" style="--c1: var(--p-accent-3); --c2: var(--p-accent)">
-                            <div class="meter__row"><span>ROC-AUC</span><b data-meter="0.86">0%</b></div>
-                            <div class="meter__track"><div class="meter__fill"></div></div>
-                        </div>
-                        <div class="meter" style="--c1: var(--p-good); --c2: var(--p-accent-2)">
-                            <div class="meter__row"><span>Data quality score</span><b data-meter="0.97">0%</b></div>
-                            <div class="meter__track"><div class="meter__fill"></div></div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card__head"><h4 class="card__title">Event Stream</h4><span class="card__sub">pipeline activity</span></div>
-                        <ul class="feed" id="feed"></ul>
-                    </div>
-                </div>
-
-                <div class="card pipeline" id="pipeline">
-                    <div class="pipeline__step"><i class='bx bx-file'></i>Raw data</div><span class="pipeline__link"></span>
-                    <div class="pipeline__step"><i class='bx bx-filter-alt'></i>ETL · SQL</div><span class="pipeline__link"></span>
-                    <div class="pipeline__step"><i class='bx bx-brain'></i>Model · Python</div><span class="pipeline__link"></span>
-                    <div class="pipeline__step"><i class='bx bx-bar-chart-alt-2'></i>Power BI</div><span class="pipeline__link"></span>
-                    <div class="pipeline__step"><i class='bx bx-bot'></i>AI insights · LLM</div>
-                </div>
-
-                <p class="dash__note">Live demo with simulated values. Real results are documented in each project below.</p>
-            </div>
+            <p class="analytics__intro">Three of my projects at work. Choose a question or a customer and watch each step, from the
+                input to the answer.</p>
+            <div class="demos" id="demos"></div>
+            <p class="demos__note">These demos replay results saved from each project. The success rate, saving and offer cost in Telecom Churn are assumptions.</p>
         </section>
 
         <section class="skills section" id="skills">
             <h2 class="section-title">Skills</h2>
-            <p class="skills__intro">A professional skill set aligned with my CV, internship experience, and analytics
-                portfolio.</p>
-            <div class="skills__container">
-
-               <!-- Analytics and BI skills -->
-<div class="skills__category">
-    <h3 class="skills__subtitle">Analytics &amp; BI</h3>
-    <ul class="skills__list">
-        <li class="skills__item">SQL</li>
-        <li class="skills__item">Python (Pandas, NumPy, SciPy)</li>
-        <li class="skills__item">Excel</li>
-        <li class="skills__item">Power BI</li>
-        <li class="skills__item">Power Query</li>
-        <li class="skills__item">Exploratory Data Analysis (EDA)</li>
-        <li class="skills__item">Data Cleaning &amp; Transformation</li>
-        <li class="skills__item">Statistical Analysis</li>
-        <li class="skills__item">KPI Reporting</li>
-    </ul>
-</div>
-
-<!-- Tools and platforms -->
-<div class="skills__category">
-    <h3 class="skills__subtitle">Tools &amp; Platforms</h3>
-    <ul class="skills__list">
-        <li class="skills__item">SQL Server (SSMS)</li>
-        <li class="skills__item">MySQL</li>
-        <li class="skills__item">Oracle SQL</li>
-        <li class="skills__item">SQLite</li>
-        <li class="skills__item">Jupyter Notebook</li>
-        <li class="skills__item">Anaconda</li>
-        <li class="skills__item">Streamlit</li>
-        <li class="skills__item">Ollama (Local LLM)</li>
-        <li class="skills__item">Git &amp; GitHub</li>
-        <li class="skills__item">Visual Studio Code</li>
-        <li class="skills__item">MS Office Suite</li>
-    </ul>
-</div>
-
-<!-- Reporting and project capabilities -->
-<div class="skills__category">
-    <h3 class="skills__subtitle">Reporting &amp; Projects</h3>
-    <ul class="skills__list">
-        <li class="skills__item">Dashboard Development</li>
-        <li class="skills__item">Business Reporting</li>
-        <li class="skills__item">Data Visualization</li>
-        <li class="skills__item">Churn Analysis</li>
-        <li class="skills__item">Revenue Optimization</li>
-        <li class="skills__item">Predictive Modeling</li>
-        <li class="skills__item">Anomaly Detection</li>
-        <li class="skills__item">Stakeholder Insights</li>
-    </ul>
-</div>
-
-<!-- Professional strengths -->
-<div class="skills__category">
-    <h3 class="skills__subtitle">Professional Skills</h3>
-    <ul class="skills__list">
-        <li class="skills__item">Problem Solving</li>
-        <li class="skills__item">Communication &amp; Presentation</li>
-        <li class="skills__item">Collaboration</li>
-        <li class="skills__item">Adaptability</li>
-        <li class="skills__item">Attention to Detail</li>
-        <li class="skills__item">Time Management</li>
-        <li class="skills__item">Client Management</li>
-        <li class="skills__item">Continuous Learning</li>
-    </ul>
-</div>
+            <p class="skills__intro">Turn the globe and choose a skill. You will see where I used it, with code from the
+                project.</p>
+            <div class="sk">
+                <div class="sk__groups" id="skill-groups" role="group" aria-label="Skill type"></div>
+                <div class="sk__split">
+                    <div class="sk__globe" id="skill-globe" role="group" aria-label="Skills"></div>
+                    <article class="sk__detail" id="skill-detail" aria-live="polite"></article>
+                </div>
+                <dl class="sk__others" id="skill-others"></dl>
             </div>
         </section>
 
@@ -995,6 +698,22 @@
         <p class="footer__copy">&#169; abdullah. All rigths reserved | Contact: sabdullahzaidi5@gmail.com</p>
     </footer>
 
+
+    <!--===== ASSISTANT =====-->
+    <button class="chat-open is-away" id="chat-open" type="button" data-chat="" aria-controls="chat" aria-expanded="false">
+        <i class='bx bx-message-rounded-dots' aria-hidden="true"></i><span>Ask about my work</span>
+    </button>
+    <aside class="chat" id="chat" role="dialog" aria-label="Portfolio assistant" hidden>
+        <div class="chat__head">
+            <div><strong>Abdullah's assistant</strong><small>Answers from the project notes</small></div>
+            <button class="chat__close" id="chat-close" type="button" aria-label="Close"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="chat__log" id="chat-log" role="log" aria-live="polite" tabindex="0"></div>
+        <form class="chat__form" id="chat-form" autocomplete="off">
+            <input id="chat-question" name="question" maxlength="200" aria-label="Your question" placeholder="Ask about a project or skill">
+            <button class="chat__send" type="submit">Ask</button>
+        </form>
+    </aside>
 
     <!--===== SCROLL REVEAL =====-->
     <script src="https://unpkg.com/scrollreveal"></script>
@@ -2728,124 +2447,15 @@
         }
     });
 </script>
+<script src="assets/js/portfolio-data.js"></script>
+<script src="assets/js/about.js"></script>
+<script src="assets/js/demos.js"></script>
+<script src="assets/js/skills.js"></script>
+<script src="assets/js/chat.js"></script>
+<script src="assets/js/photo.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/js/hero.js"></script>
 <style>
-    /* About section: professional summary layout */
-    .about__container--professional {
-        max-width: 1180px;
-        grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.95fr);
-        gap: 2rem;
-        align-items: stretch;
-    }
-
-    .about__content {
-        background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-        padding: 2rem;
-        border-radius: 1rem;
-        box-shadow: 0 10px 30px rgba(14, 36, 49, 0.08);
-        height: 100%;
-    }
-
-    .about__eyebrow {
-        margin-bottom: 0.75rem;
-        color: #0077b6;
-        font-size: 0.85rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-
-    .about__text + .about__text {
-        margin-top: 1rem;
-    }
-
-    .about__highlights {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .about__highlight {
-        padding: 1rem 1.1rem;
-        border-radius: 0.85rem;
-        background: #eef6ff;
-        border-left: 4px solid #0077b6;
-        text-align: left;
-    }
-
-    .about__highlight-label {
-        display: block;
-        margin-bottom: 0.4rem;
-        color: #0077b6;
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-    }
-
-    .about__panel {
-        display: grid;
-        gap: 1rem;
-    }
-
-    .about__panel-card {
-        padding: 1.5rem;
-        border-radius: 1rem;
-        background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
-        color: #ffffff;
-        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.2);
-    }
-
-    .about__panel-eyebrow {
-        margin: 0 0 0.75rem;
-        font-size: 0.82rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.85;
-    }
-
-    .about__panel-title {
-        margin: 0 0 1rem;
-        font-size: 1.35rem;
-        line-height: 1.4;
-    }
-
-    .about__panel-list {
-        padding-left: 1.1rem;
-        margin: 0;
-        line-height: 1.8;
-    }
-
-    .about__stats {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.75rem;
-        margin-top: 1.25rem;
-    }
-
-    .about__stat {
-        padding: 0.9rem;
-        border-radius: 0.85rem;
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        text-align: center;
-    }
-
-    .about__stat span {
-        display: block;
-        margin-bottom: 0.3rem;
-        font-size: 0.76rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        opacity: 0.8;
-    }
-
-    .about__stat strong {
-        font-size: 1rem;
-        line-height: 1.4;
-    }
-
     /* Skills section: stronger visible intro */
     .skills__intro {
         max-width: 760px;
