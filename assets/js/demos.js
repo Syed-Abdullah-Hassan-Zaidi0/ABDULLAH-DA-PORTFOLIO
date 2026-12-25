@@ -123,7 +123,7 @@
     choose(0); mark(3); bars(first, true); finish(first);
     pre.textContent = first.work;
     if (!still) {
-      const watch = new IntersectionObserver(([x]) => {
+      const watch = new IntersectionObserver((list) => { const x = list[list.length - 1];
         if (!x.isIntersecting) return;
         watch.disconnect();
         setTimeout(() => { if (!run) play(0); }, n * 500); // One after the other, from left to right

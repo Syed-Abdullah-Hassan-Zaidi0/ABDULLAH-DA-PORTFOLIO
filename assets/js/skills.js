@@ -92,7 +92,7 @@
     }
     frame = requestAnimationFrame(spin);
   }
-  const watchGlobe = new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (seen && !frame) spin(); });
+  const watchGlobe = new IntersectionObserver((list) => { const x = list[list.length - 1]; seen = x.isIntersecting; if (seen && !frame) spin(); });
   watchGlobe.observe($('skill-globe'));
   const sizeGlobe = new ResizeObserver(measure);
   sizeGlobe.observe($('skill-globe'));

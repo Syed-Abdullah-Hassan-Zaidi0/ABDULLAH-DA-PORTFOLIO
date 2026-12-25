@@ -370,7 +370,7 @@
       draw(now);
       frame = requestAnimationFrame(loop);
     }
-    const watchHero = new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(loop); });
+    const watchHero = new IntersectionObserver((list) => { const x = list[list.length - 1]; seen = x.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(loop); });
     watchHero.observe(hero);
     const sizeHero = new ResizeObserver(fit);
     sizeHero.observe(hero);

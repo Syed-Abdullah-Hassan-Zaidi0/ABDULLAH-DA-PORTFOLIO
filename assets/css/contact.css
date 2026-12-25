@@ -1,0 +1,112 @@
+/* =========================================================
+   CONTACT: A 3D ENVELOPE THAT REACTS TO THE FORM
+   The letter side (front) shows the message, the address side (back) the sender and the stamp.
+   ========================================================= */
+#contact { overflow: clip; }
+.cf { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 3rem; align-items: center; max-width: 1232px; margin: 0 auto; padding: 0 1rem; color: var(--p-text); }
+.cf__intro { max-width: 640px; margin: -1.25rem auto 2rem; padding: 0 1rem; text-align: center; text-wrap: balance; color: var(--p-muted); }
+.cf [hidden] { display: none; }
+
+/* ---------- Form ---------- */
+.cf__form { display: grid; gap: 1.1rem; }
+.cf__topics { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cf__topics legend, .cf__field label { padding: 0; margin-bottom: .4rem; font-weight: 600; color: var(--p-heading); }
+.cf__field label { display: block; }
+.cf__topics div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.cf__topics label { position: relative; cursor: pointer; }
+.cf__topics input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cf__topics span { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .4rem .6rem; border: 1px solid var(--p-border); border-radius: .8rem; background: var(--p-surface); font-size: .95rem; font-weight: 600; transition: border-color .2s, background .2s; }
+.cf__topics i { font-size: 1.25rem; color: var(--p-accent); }
+.cf__topics label:hover span { border-color: var(--p-accent); }
+.cf__topics input:checked + span { border-color: var(--p-accent); background: color-mix(in srgb, var(--p-accent) 16%, var(--p-surface)); color: var(--p-heading); }
+.cf__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.cf__field input, .cf__field textarea { display: block; width: 100%; min-height: 50px; padding: .75rem 1rem; border: 1px solid color-mix(in srgb, var(--p-muted) 45%, transparent); border-radius: .8rem; background: var(--p-surface); color: var(--p-text); font: 1rem/1.5 var(--body-font); }
+.cf__field textarea { min-height: 150px; resize: vertical; }
+.cf__field :is(input, textarea):focus, .cf__topics input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--p-accent) 55%, transparent); outline-offset: 1px; border-color: var(--p-accent); }
+.cf__field [aria-invalid=true] { border-color: #ef4444; }
+.cf__error { margin-top: .35rem; font-size: .9rem; font-weight: 600; color: #dc2626; }
+html[data-theme="dark"] .cf__error { color: #fca5a5; }
+.cf__error:empty { display: none; }
+.cf__send { justify-self: start; min-height: 52px; padding: .8rem 2.2rem; border: 0; font: 600 1rem var(--body-font); cursor: pointer; }
+.cf__send:disabled { opacity: .7; cursor: progress; }
+.cf__send:focus-visible, .cf__again:focus-visible { outline: 3px solid var(--p-accent-2); outline-offset: 3px; }
+.cf__done h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.25; color: var(--p-heading); overflow-wrap: anywhere; }
+.cf__done h3:focus { outline: 0; }
+.cf__done p { margin: .8rem 0 1.5rem; font-size: 1.05rem; line-height: 1.6; overflow-wrap: anywhere; }
+.cf__again { min-height: 48px; font: 600 1rem var(--body-font); color: var(--p-heading); cursor: pointer; }
+
+/* ---------- Scene ---------- */
+.cf__scene { position: relative; height: 600px; perspective: 1500px; cursor: grab; touch-action: pan-y; user-select: none; --s: 1; }
+.cf__scene:active { cursor: grabbing; }
+.cf__scene::before { content: ''; position: absolute; left: 50%; bottom: 14px; width: 420px; max-width: 86%; height: 34px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(2, 8, 23, .42), transparent); transition: opacity .8s; }
+.cf__scene * { -webkit-font-smoothing: antialiased; }
+.cf__fly, .cf__turn, .cf__env, .cf__letter { transform-style: preserve-3d; }
+.cf__fly { position: absolute; left: 50%; bottom: 62px; width: 480px; height: 300px; margin-left: -240px; transform: scale(var(--s)); transform-origin: 50% 100%; }
+.cf__turn, .cf__env { position: absolute; inset: 0; }
+.cf__env > * { position: absolute; }
+.cf__back { inset: 0; border-radius: 10px; background: #2c5fb8; }
+.cf__pocket { inset: 0; transform: translateZ(9px); }
+.cf__pocket i { position: absolute; inset: 0; border-radius: 10px; }
+.cf__pocket i:nth-child(1) { background: #5b9cf9; clip-path: polygon(0 0, 51% 58%, 0 100%); }
+.cf__pocket i:nth-child(2) { background: #5291ee; clip-path: polygon(100% 0, 49% 58%, 100% 100%); }
+.cf__pocket i:nth-child(3) { background: #6ba6fb; clip-path: polygon(0 100%, 46% 53%, 50% 50.5%, 54% 53%, 100% 100%); }
+.cf__flap { left: 0; right: 0; top: 0; height: 186px; transform-origin: 50% 0; transform: translateZ(1px) rotateX(180deg); background: #24519f; clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%); transition: transform .7s cubic-bezier(.5, 0, .3, 1), background .3s .2s; }
+.cf__seal { left: 50%; top: 150px; width: 62px; height: 62px; margin-left: -31px; display: grid; place-items: center; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; background: #1d4ed8; box-shadow: inset 0 0 0 6px #2f63ea, 0 4px 10px rgba(2, 8, 23, .4); color: #fff; font: 700 1.5rem var(--body-font); transform: translateZ(60px) scale(1.8); opacity: 0; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), opacity .15s; }
+
+.cf__letter { left: 20px; right: 20px; top: 12px; height: 278px; transform: translateY(-212px) translateZ(5px); transition: transform .85s cubic-bezier(.5, 0, .2, 1); }
+.cf__letter > div { position: absolute; inset: 0; border-radius: 6px; background: #f8fafc; box-shadow: 0 0 0 1px #d3deee; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cf__letter > div:last-child { transform: rotateY(180deg); background: #dfe7f2; }
+.cf__paper { display: flex; flex-direction: column; padding: 20px 26px; overflow: hidden; color: #12306b; font: 500 25px/30px Caveat, 'Segoe Print', cursive; }
+.cf__paper p { margin: 0; }
+.cf__text { height: 120px; margin-block: 2px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: repeating-linear-gradient(transparent 0 28px, #cbd9ee 28px 29px, transparent 29px 30px); }
+.cf__text.is-short { justify-content: flex-start; }
+.cf__text p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.is-blank { color: #7184a6; }
+.cf__caret { display: inline-block; width: 2px; height: 22px; margin-left: 2px; vertical-align: -4px; background: #2563eb; opacity: 0; }
+.is-writing .cf__caret { animation: cfBlink 1s steps(2) infinite; }
+@keyframes cfBlink { 50% { opacity: 1; } }
+
+/* The address side */
+.cf__address { inset: 0; border-radius: 10px; overflow: hidden; background: #5b9cf9; color: #071a3d; transform: rotateY(180deg) translateZ(2px); backface-visibility: hidden; -webkit-backface-visibility: hidden; font: 500 25px/29px Caveat, 'Segoe Print', cursive; }
+.cf__address::after { content: ''; position: absolute; inset: auto 0 0; height: 10px; background: repeating-linear-gradient(115deg, #f8fafc 0 16px, #2563eb 16px 32px, #f8fafc 32px 48px, #7c3aed 48px 64px); }
+.cf__from { position: absolute; left: 24px; top: 20px; width: 250px; }
+.cf__from p, .cf__to p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cf__address .is-blank { color: #1d3f7a; }
+.cf__to { position: absolute; left: 150px; right: 20px; top: 158px; font-size: 31px; line-height: 35px; }
+.cf__stamp { position: absolute; right: 24px; top: 20px; width: 92px; height: 108px; display: grid; place-items: center; align-content: center; gap: 2px; color: #fff; background: var(--stamp, #2563eb); outline: 5px dotted #f8fafc; outline-offset: -2px; font: 600 13px var(--body-font); }
+.cf__stamp i { font-size: 44px; }
+.cf__stamp.is-new { animation: cfStamp .5s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes cfStamp { from { transform: scale(2) rotate(-18deg); opacity: 0; } }
+.cf__mark { position: absolute; right: 98px; top: 40px; width: 92px; height: 92px; display: grid; place-items: center; align-content: center; border: 3px solid #071a3d; border-radius: 50%; font: 700 13px/17px var(--body-font); text-align: center; transform: scale(2.4) rotate(-14deg); opacity: 0; transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), opacity .12s; }
+
+/* ---------- Sending, step by step ---------- */
+.cf__scene:not([data-state=open]) .cf__letter { transform: translateY(0) translateZ(5px); }
+.cf__scene:is([data-state=closed], [data-state=sealed], [data-state=posted], [data-state=gone]) .cf__flap { transform: translateZ(12px) rotateX(0deg); background: #78aefc; }
+.cf__scene:is([data-state=sealed], [data-state=posted], [data-state=gone]) .cf__seal { transform: translateZ(14px) scale(1); opacity: 1; }
+.cf__scene:is([data-state=posted], [data-state=gone]) .cf__mark { transform: rotate(-14deg); opacity: .85; }
+/* The envelope flies away and stays small in the distance, at the end of its trail */
+.cf__scene[data-state=gone] .cf__fly { animation: cfFly 1.9s cubic-bezier(.5, 0, .25, 1) forwards; }
+@keyframes cfFly {
+  25% { transform: translate3d(-60px, 24px, 80px) rotateZ(5deg) scale(var(--s)); }
+  100% { transform: translate3d(170px, -330px, -900px) rotateZ(-13deg) scale(calc(var(--s) * .62)); }
+}
+.cf__scene[data-state=gone]::before { opacity: 0; }
+.cf__trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cf__trail path { fill: none; stroke: var(--p-accent); stroke-width: 3; stroke-dasharray: 2 11; stroke-linecap: round; }
+.cf__trail { clip-path: inset(100% 0 0 0); }
+.cf__scene[data-state=gone] .cf__trail { clip-path: inset(0 0 0 0); transition: clip-path 1.3s .7s ease-out; }
+
+@media (max-width: 1100px) { .cf__scene { --s: .84; height: 520px; } }
+/* Laptops: the whole envelope fits on the screen */
+@media (min-width: 901px) and (max-height: 860px) { .cf__scene { --s: .8; height: 470px; } .cf__fly { bottom: 36px; } .cf__scene::before { bottom: 0; } .cf__field textarea { min-height: 120px; } }
+@media (max-width: 900px) {
+  .cf { grid-template-columns: minmax(0, 1fr); }
+  .cf__scene { order: -1; height: 540px; --s: .92; }
+}
+@media (max-width: 640px) {
+  .cf__scene { height: 390px; --s: .68; }
+  .cf__fly { bottom: 40px; }
+  .cf__pair { grid-template-columns: minmax(0, 1fr); }
+  .cf__topics span { flex-direction: column; gap: .1rem; min-height: 64px; font-size: .9rem; }
+  .cf__send { justify-self: stretch; }
+}

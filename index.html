@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/premium.css">
     <link rel="stylesheet" href="assets/css/interactive.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap">
     <meta name="color-scheme" content="light dark">
     <script>
         (function () {
@@ -654,15 +656,71 @@
 
         <section class="contact section" id="contact">
             <h2 class="section-title">Contact</h2>
-            <div class="contact__container bd-grid">
-                <form action="https://formspree.io/f/mpwavaao" method="POST" class="contact__form" id="contactForm">
-                    <input type="text" name="name" placeholder="Name" class="contact__input" required>
-                    <input type="email" name="email" placeholder="Email" class="contact__input" required>
-                    <textarea name="message" placeholder="Your message" cols="0" rows="10" class="contact__input"
-                        required></textarea>
-                    <input type="submit" value="Send" class="contact__button button">
-                </form>
-                <p id="successMessage" style="display: none; color: rgb(68, 68, 233);">Message successfully sent!</p>
+            <p class="cf__intro">Write to me about a job, a project or a question. Your letter fills in while you type.</p>
+            <div class="cf">
+                <div>
+                    <form action="https://formspree.io/f/mpwavaao" method="POST" class="cf__form" id="contactForm">
+                        <fieldset class="cf__topics">
+                            <legend>What is it about?</legend>
+                            <div>
+                                <label><input type="radio" name="topic" value="Job" checked><span><i class='bx bx-briefcase' aria-hidden="true"></i>Job</span></label>
+                                <label><input type="radio" name="topic" value="Project"><span><i class='bx bx-code-alt' aria-hidden="true"></i>Project</span></label>
+                                <label><input type="radio" name="topic" value="Question"><span><i class='bx bx-message-rounded-dots' aria-hidden="true"></i>Question</span></label>
+                            </div>
+                        </fieldset>
+                        <div class="cf__pair">
+                            <div class="cf__field">
+                                <label for="cf-in-name">Name</label>
+                                <input type="text" id="cf-in-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="cf-name-error">
+                                <p class="cf__error" id="cf-name-error"></p>
+                            </div>
+                            <div class="cf__field">
+                                <label for="cf-in-email">Email</label>
+                                <input type="email" id="cf-in-email" name="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-error">
+                                <p class="cf__error" id="cf-email-error"></p>
+                            </div>
+                        </div>
+                        <div class="cf__field">
+                            <label for="cf-in-message">Message</label>
+                            <textarea id="cf-in-message" name="message" rows="6" maxlength="5000" required aria-describedby="cf-message-error"></textarea>
+                            <p class="cf__error" id="cf-message-error"></p>
+                        </div>
+                        <button class="button cf__send" id="cf-send" type="submit">Send message</button>
+                        <p class="cf__error" id="cf-problem" role="alert"></p>
+                    </form>
+                    <div class="cf__done" id="cf-done" hidden>
+                        <h3 id="cf-thanks" tabindex="-1"></h3>
+                        <p id="cf-reply"></p>
+                        <button class="button button--line cf__again" id="cf-again" type="button">Write another message</button>
+                    </div>
+                </div>
+                <div class="cf__scene" id="cf-scene" data-state="open" aria-hidden="true">
+                    <svg class="cf__trail" viewBox="0 0 600 600" preserveAspectRatio="none"><path d="M60 560C190 600 330 520 300 430S180 350 240 290S370 300 405 215"/></svg>
+                    <div class="cf__fly">
+                        <div class="cf__turn" id="cf-turn">
+                            <div class="cf__env">
+                                <div class="cf__back"></div>
+                                <div class="cf__flap"></div>
+                                <div class="cf__letter">
+                                    <div class="cf__paper">
+                                        <p>Dear Abdullah,</p>
+                                        <div class="cf__text" id="cf-text"><p><span id="cf-message"></span><i class="cf__caret"></i></p></div>
+                                        <p id="cf-sign"></p>
+                                    </div>
+                                    <div></div>
+                                </div>
+                                <div class="cf__pocket"><i></i><i></i><i></i></div>
+                                <div class="cf__seal">SA</div>
+                                <div class="cf__address">
+                                    <div class="cf__from"><p id="cf-name"></p><p id="cf-email"></p></div>
+                                    <div class="cf__stamp" id="cf-stamp"></div>
+                                    <div class="cf__mark"><span>SENT</span><span id="cf-date"></span></div>
+                                    <div class="cf__to"><p>Syed Abdullah</p><p>Islamabad, Pakistan</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -722,35 +780,6 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/premium.js"></script>
 <script>
-    const form = document.getElementById('contactForm');
-    const successMessage = document.getElementById('successMessage');
-
-    form.addEventListener('submit', function (event) {
-        event.preventDefault(); // Prevent default form submission
-
-        // Create FormData object from the form
-        const formData = new FormData(form);
-
-        // Send the form data using fetch
-        fetch(form.action, {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'Accept': 'application/json'
-            }
-        }).then(response => {
-            if (response.ok) {
-                // Show success message and reset form
-                successMessage.style.display = 'block';
-                form.reset();
-            } else {
-                alert('Something went wrong. Please try again.');
-            }
-        }).catch(error => {
-            alert('There was an error: ' + error.message);
-        });
-    });
-
     // Project detail content used by the clickable cards
     const projectDetails = {
         askYourDocuments: {
@@ -2452,6 +2481,7 @@
 <script src="assets/js/demos.js"></script>
 <script src="assets/js/skills.js"></script>
 <script src="assets/js/chat.js"></script>
+<script src="assets/js/contact.js"></script>
 <script src="assets/js/photo.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="assets/js/hero.js"></script>
