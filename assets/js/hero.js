@@ -68,7 +68,7 @@
       hero.classList.add('is-live');
       draw(performance.now());
     };
-    image.src = window.PHOTO || 'assets/img/b.png';
+    image.src = window.PHOTO || 'assets/img/abdullah-cutout.webp';
 
     // ---------- Blocks ----------
     const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: .6 }), COUNT);
